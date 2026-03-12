@@ -1,0 +1,533 @@
+ * Serving Flask app 'text2audio'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5003
+ * Running on http://31.97.48.178:5003
+Press CTRL+C to quit
+ * Serving Flask app 'text2audio'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5003
+ * Running on http://31.97.48.178:5003
+Press CTRL+C to quit
+127.0.0.1 - - [28/Feb/2026 23:56:50] "OPTIONS /generate_audio HTTP/1.0" 204 -
+127.0.0.1 - - [28/Feb/2026 23:57:27] "OPTIONS /generate_audio HTTP/1.0" 204 -
+127.0.0.1 - - [01/Mar/2026 00:01:10] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Hai... voice=id-ID-ArdiNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [01/Mar/2026 00:01:10] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Halo Pak Budi... voice=id-ID-ArdiNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [01/Mar/2026 00:01:14] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:01:20] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Asuhan Mandiri untuk Bapak/Ibu 👤 Khusus: Budi Santoso. Halo ... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [01/Mar/2026 00:01:25] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:01:40] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:01:40] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:01:45] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=mahami kekhawatiran Bapak. Memahami Kondisi Gula Darah Bapak... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [01/Mar/2026 00:01:54] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:02:00] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:02:00] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:17:39] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Hai... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [01/Mar/2026 00:17:40] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Halo Pak Budi... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [01/Mar/2026 00:17:43] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:17:51] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Halo, saya memahami kekhawatiran Anda mengenai hasil gula da... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [01/Mar/2026 00:18:21] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:20:30] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Asuhan Mandiri untuk Bapak/Ibu 👤 Khusus: Budi Santoso. Halo ... voice=id-ID-ArdiNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [01/Mar/2026 00:20:35] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:20:47] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Asuhan Mandiri untuk Bapak/Ibu 👤 Khusus: Budi Santoso. Halo ... voice=id-ID-DitaNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[EXCEPTION] No audio was received. Please verify that your parameters are correct.
+Traceback (most recent call last):
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 55, in generate_audio
+    loop.run_until_complete(generate_dialog(text, cache_path, voice))
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 27, in generate_dialog
+    await communicate.save(save_path)
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 590, in save
+    async for message in self.stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 566, in stream
+    async for message in self.__stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 541, in __stream
+    raise NoAudioReceived(
+edge_tts.exceptions.NoAudioReceived: No audio was received. Please verify that your parameters are correct.
+
+127.0.0.1 - - [01/Mar/2026 00:20:48] "POST /generate_audio HTTP/1.0" 500 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Asuhan Mandiri untuk Bapak/Ibu 👤 Khusus: Budi Santoso. Halo ... voice=id-ID-DitaNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[EXCEPTION] No audio was received. Please verify that your parameters are correct.
+Traceback (most recent call last):
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 55, in generate_audio
+    loop.run_until_complete(generate_dialog(text, cache_path, voice))
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 27, in generate_dialog
+    await communicate.save(save_path)
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 590, in save
+    async for message in self.stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 566, in stream
+    async for message in self.__stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 541, in __stream
+    raise NoAudioReceived(
+edge_tts.exceptions.NoAudioReceived: No audio was received. Please verify that your parameters are correct.
+
+127.0.0.1 - - [01/Mar/2026 00:20:49] "POST /generate_audio HTTP/1.0" 500 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Asuhan Mandiri untuk Bapak/Ibu 👤 Khusus: Budi Santoso. Halo ... voice=id-ID-DitaNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[EXCEPTION] No audio was received. Please verify that your parameters are correct.
+Traceback (most recent call last):
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 55, in generate_audio
+    loop.run_until_complete(generate_dialog(text, cache_path, voice))
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 27, in generate_dialog
+    await communicate.save(save_path)
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 590, in save
+    async for message in self.stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 566, in stream
+    async for message in self.__stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 541, in __stream
+    raise NoAudioReceived(
+edge_tts.exceptions.NoAudioReceived: No audio was received. Please verify that your parameters are correct.
+
+127.0.0.1 - - [01/Mar/2026 00:20:52] "POST /generate_audio HTTP/1.0" 500 -
+127.0.0.1 - - [01/Mar/2026 00:21:00] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:21:00] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:21:00] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:21:04] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:21:07] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:21:07] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:21:08] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:23:18] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Asuhan Mandiri untuk Bapak/Ibu 👤 Khusus: Budi Santoso. Halo ... voice=id-ID-DitaNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[EXCEPTION] No audio was received. Please verify that your parameters are correct.
+Traceback (most recent call last):
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 55, in generate_audio
+    loop.run_until_complete(generate_dialog(text, cache_path, voice))
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 27, in generate_dialog
+    await communicate.save(save_path)
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 590, in save
+    async for message in self.stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 566, in stream
+    async for message in self.__stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 541, in __stream
+    raise NoAudioReceived(
+edge_tts.exceptions.NoAudioReceived: No audio was received. Please verify that your parameters are correct.
+
+127.0.0.1 - - [01/Mar/2026 00:23:18] "POST /generate_audio HTTP/1.0" 500 -
+127.0.0.1 - - [01/Mar/2026 00:27:25] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:27:25] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:27:29] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:27:33] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:27:33] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:28:06] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:28:06] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:28:09] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:29:12] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Selamat malam juga, Bapak/Ibu. Saya turut prihatin mendengar... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [01/Mar/2026 00:29:51] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:29:53] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:29:53] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:29:58] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:30:01] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:30:01] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Halo, saya memahami kekhawatiran Anda mengenai hasil gula da... voice=id-ID-ArdiNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [01/Mar/2026 00:30:24] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:32:40] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:32:40] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:32:42] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:43:48] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:43:48] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 00:43:50] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 00:43:58] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Tes juga... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [01/Mar/2026 00:43:59] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 06:13:29] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 06:13:30] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 06:16:35] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [01/Mar/2026 06:16:35] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [01/Mar/2026 17:29:06] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Halo! Saya turut prihatin mendengarnya, rasa gigi goyang dan... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [01/Mar/2026 17:29:33] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 06:42:38] "OPTIONS /generate_audio HTTP/1.0" 204 -
+127.0.0.1 - - [02/Mar/2026 06:42:44] "OPTIONS /generate_audio HTTP/1.0" 204 -
+127.0.0.1 - - [02/Mar/2026 06:42:51] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Halo, ini tes suara.... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 06:43:08] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [02/Mar/2026 06:43:16] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:38:35] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Hubungan Kesehatan Gigi dan Mulut dengan Diabetes. Hubungan ... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:38:38] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:38:55] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=keseluruhan. Namun, bagi penderita diabetes, hubungan antara... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:39:00] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:39:18] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=gi dan mulut juga dapat mempersulit pengelolaan diabetes. Ba... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:39:23] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:39:41] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=risiko berbagai masalah kesehatan gigi dan mulut. Hal ini di... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:39:45] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:40:01] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=usi yang lebih parah dan lebih cepat progresif. Gula darah t... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:40:07] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:40:23] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=ubuh, membuat tubuh lebih sulit melawan infeksi. Mulut Kerin... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:40:28] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:43:29] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [02/Mar/2026 13:43:29] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:44:26] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Hubungan Kesehatan Gigi dan Mulut dengan Diabetes. Hubungan ... voice=id-ID-ArdiNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:44:28] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:44:41] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=keseluruhan. Namun, bagi penderita diabetes, hubungan antara... voice=id-ID-ArdiNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:44:45] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:44:59] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=gi dan mulut juga dapat mempersulit pengelolaan diabetes. Ba... voice=id-ID-ArdiNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:45:03] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:45:16] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=risiko berbagai masalah kesehatan gigi dan mulut. Hal ini di... voice=id-ID-ArdiNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:45:19] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:45:32] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=usi yang lebih parah dan lebih cepat progresif. Gula darah t... voice=id-ID-ArdiNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:45:37] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:45:50] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=ubuh, membuat tubuh lebih sulit melawan infeksi. Mulut Kerin... voice=id-ID-ArdiNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:45:54] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:52:41] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [02/Mar/2026 13:52:41] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:53:15] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Asuhan Mandiri Bapak/Ibu 👤 Khusus: Ujang Nurjaman (NIK, nomo... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:53:20] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:53:39] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=enior, Ibu Siti Terima kasih Bapak Ujang telah menghubungi k... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:53:46] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:54:55] "OPTIONS /generate_audio HTTP/1.0" 204 -
+127.0.0.1 - - [02/Mar/2026 13:54:55] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [02/Mar/2026 13:54:55] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [02/Mar/2026 13:54:55] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:55:14] "OPTIONS /generate_audio HTTP/1.0" 204 -
+127.0.0.1 - - [02/Mar/2026 13:55:14] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [02/Mar/2026 13:55:14] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [02/Mar/2026 13:55:14] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:55:31] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=formasi skrining gigi dan mulut terakhir Anda pada tanggal 1... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=formasi skrining gigi dan mulut terakhir Anda pada tanggal 1... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:55:34] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:55:36] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:55:51] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=, serta riwayat gigi berlubang yang sudah lama, kondisi ini ... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=, serta riwayat gigi berlubang yang sudah lama, kondisi ini ... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:55:56] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:55:58] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:56:11] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=nya peningkatan risiko infeksi dan komplikasi sistemik akiba... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [02/Mar/2026 13:56:13] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:56:15] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:56:17] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text= tulang penyangga gigi, yang bisa disebabkan oleh infeksi at... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:56:20] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:56:30] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [02/Mar/2026 13:56:30] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:56:37] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=s Gigi atau Dokter Gigi: Ini adalah langkah paling krusial d... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:56:40] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:56:47] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [02/Mar/2026 13:56:47] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:56:56] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=eksi yang ada. Jangan menunda pemeriksaan. Hindari Menggangg... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:57:02] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:57:21] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=tkan rasa sakit, dan memperbesar risiko infeksi. Pilih Makan... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:57:25] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:57:43] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=gin yang bisa memberikan tekanan pada gigi yang goyang atau ... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:57:48] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:58:05] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Bapak bisa berkumur dengan air garam hangat. Campurkan seten... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:58:08] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:58:27] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=angi peradangan dan membunuh bakteri sementara. Perhatikan K... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:58:31] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:58:47] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=a di area gigi yang bermasalah dan gusi yang bengkak. Pastik... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:58:53] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:59:11] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=agian belakang sikat gigi Anda untuk membersihkan lidah dari... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:59:15] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:59:31] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=rbiasa, cobalah menggunakan benang gigi dengan sangat hati-h... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:59:36] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 13:59:53] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=k yang tidak terjangkau sikat gigi. Obat Kumur Antiseptik: P... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 13:59:57] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 14:00:13] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text= ini hanyalah solusi sementara dan tidak menggantikan perawa... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 14:00:18] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 14:03:45] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Hubungan Kesehatan Gigi dan Mulut dengan Diabetes. Kesehatan... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 14:04:03] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 14:04:04] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Selain itu, diabetes dapat melemahkan sistem kekebalan tubuh... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 14:04:18] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 14:05:12] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Sensasi Terbakar di Mulut: Beberapa penderita diabetes mungk... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 14:05:29] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 14:12:45] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [02/Mar/2026 14:12:45] "POST /generate_audio HTTP/1.0" 200 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [02/Mar/2026 14:12:45] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 14:13:54] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+127.0.0.1 - - [02/Mar/2026 14:13:54] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 14:15:21] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Halo Bapak Budi Santoso,. Terima kasih atas informasi dan pe... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 14:15:41] "POST /generate_audio HTTP/1.0" 200 -
+127.0.0.1 - - [02/Mar/2026 14:15:41] "OPTIONS /generate_audio HTTP/1.0" 204 -
+[DEBUG] Masuk generate_audio endpoint
+[DEBUG] Request: text=Berikut adalah langkah-langkah mandiri yang sangat relevan d... voice=id-ID-GadisNeural
+[DEBUG] Membuat event loop dan mulai generate_dialog
+[DEBUG] Selesai generate_dialog
+[DEBUG] Audio file berhasil dibuat, mengirim file
+127.0.0.1 - - [02/Mar/2026 14:16:08] "POST /generate_audio HTTP/1.0" 200 -

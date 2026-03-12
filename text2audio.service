@@ -1,0 +1,12 @@
+[Unit]
+Description=Text2Audio Flask Service
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/www/wwwroot/inkola.polkesban.online
+ExecStart=/usr/bin/python3 /www/wwwroot/inkola.polkesban.online/text2audio.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

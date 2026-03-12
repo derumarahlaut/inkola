@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>InKoLa - Sistem Manajemen Kesehatan</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%230ea5e9' d='M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM232 344V280H168c-13.3 0-24-10.7-24-24s10.7-24 24-24h64V168c0-13.3 10.7-24 24-24s24 10.7 24 24v64h64c13.3 0 24 10.7 24 24s-10.7 24-24 24H280v64c0 13.3-10.7 24-24 24s-24-10.7-24-24z'/%3E%3C/svg%3E">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CKEditor 5 -->
+    <script src="https://cdn.tiny.cloud/1/vstktn89gf8mbrl7uls0r35t3ku2ms1b5y4f5b7jrj0ksr1k/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        medical: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1', 900: '#0c4a6e' },
+                        alert: { warning: '#f59e0b', danger: '#ef4444', success: '#10b981' }
+                    },
+                    fontSize: { 'base': '1.125rem', 'lg': '1.25rem', 'xl': '1.5rem', '2xl': '1.875rem' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #f3f4f6; font-family: 'Inter', system-ui, sans-serif; }
+        .mobile-container { width: 100%; max-width: none; margin: 0; background-color: #ffffff; min-height: 100vh; position: relative; box-shadow: none; padding-bottom: env(safe-area-inset-bottom, 16px); }
+                nav.mobile-bottom-nav {
+                    position: fixed;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    width: 100vw;
+                    max-width: none;
+                    background: #fff;
+                    border-top: 1px solid #e5e7eb;
+                    z-index: 50;
+                    box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
+                    padding-bottom: env(safe-area-inset-bottom, 0px);
+                }
+        @media (max-width: 600px) {
+            .mobile-container { border-radius: 0 !important; min-height: 100vh !important; }
+            .desktop-container { border-radius: 0 !important; }
+            .modal, .modal * { border-radius: 0 !important; }
+        }
+        .desktop-container { width: 100%; max-width: none; margin: 0; min-height: 100vh; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .animate-pulse-fast { animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        
+        /* Styling tambahan konten artikel */
+        .rich-text-content h1 { font-size: 1.8rem; font-weight: bold; margin-bottom: 1rem; color: #0c4a6e; }
+        .rich-text-content h2 { font-size: 1.5rem; font-weight: bold; margin-bottom: 0.8rem; margin-top: 1.2rem; color: #0284c7; }
+        .rich-text-content h3 { font-size: 1.25rem; font-weight: bold; margin-bottom: 0.5rem; margin-top: 1rem; }
+        .rich-text-content p { margin-bottom: 1rem; line-height: 1.6; }
+        .rich-text-content ul { list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1rem; }
+        .rich-text-content ol { list-style-type: decimal; margin-left: 1.5rem; margin-bottom: 1rem; }
+        .rich-text-content table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+        .rich-text-content td, .rich-text-content th { border: 1px solid #e2e8f0; padding: 8px; }
+        
+        /* Modifikasi Iframe Video agar responsif */
+        .rich-text-content iframe.ql-video, .ql-editor iframe.ql-video { width: 100%; aspect-ratio: 16/9; border-radius: 12px; margin: 15px 0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); background-color: #000; }
+        .rich-text-content iframe.ql-video, .ql-editor iframe.ql-video { width: 100%; aspect-ratio: 16/9; border-radius: 12px; margin: 15px 0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); background-color: #000; max-width: 100vw; }
+        
+        /* Quill Editor override spasi */
+        .ql-editor { min-height: 350px; font-size: 1.125rem; line-height: 1.6; }
+        .ql-editor { min-height: 350px; font-size: 1.125rem; line-height: 1.6; word-break: break-word; }
+        .ql-editor p { margin-bottom: 0.75rem; }
+        .ql-editor p { margin-bottom: 0.75rem; word-break: break-word; }
+        .ql-editor p:empty, .rich-text-content p:empty, .ql-editor p br:only-child, .rich-text-content p br:only-child { display: none !important; margin: 0 !important; padding: 0 !important; }
+        .ql-editor p:empty, .rich-text-content p:empty, .ql-editor p br:only-child, .rich-text-content p br:only-child { display: none !important; margin: 0 !important; padding: 0 !important; }
+
+        /* Custom Checkbox Style untuk Tugas */
+        .task-checkbox:checked + div p.task-title { text-decoration: line-through; color: #9ca3af; }
+        .task-checkbox:checked + div p.task-time { color: #d1d5db; }
+        .task-checkbox:checked + div p.task-title { text-decoration: line-through; color: #9ca3af; }
+        .task-checkbox:checked + div p.task-time { color: #d1d5db; }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+        <!-- HEADER DENGAN BURGER BUTTON (DITAMPILKAN SETELAH LOGIN) -->
+        <header id="appHeader" class="hidden w-full bg-medical-600 text-white sticky top-0 z-[150] shadow-md">
+            <div class="w-full flex items-center justify-between px-4 py-3">
+                <button onclick="openDrawerMenu()" class="text-white text-2xl"><i class="fa-solid fa-bars"></i></button>
+                <div class="flex items-center gap-2 min-w-0">
+                    <img src="logo%20pokesban.png" alt="Logo Poltekkes Bandung" class="h-7 w-auto object-contain" loading="eager" decoding="async">
+                    <span class="font-bold text-lg truncate" id="appHeaderTitle">InKoLa</span>
+                </div>
+                <div class="relative flex items-center gap-2">
+                    <div class="relative">
+                        <button id="headerNotifBtn" type="button" onclick="toggleHeaderNotifMenu()" class="relative inline-flex items-center justify-center text-white/90 hover:text-white bg-white/10 hover:bg-white/15 w-10 h-10 rounded-xl transition" title="Notifikasi">
+                            <i class="fa-solid fa-bell"></i>
+                            <span id="headerNotifBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-red-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center border border-white/40">0</span>
+                        </button>
+                        <div id="headerNotifMenu" class="hidden absolute right-0 top-full mt-2 w-[320px] max-w-[90vw] bg-white text-gray-800 rounded-xl shadow-xl border border-gray-100 overflow-hidden">
+                            <div class="px-4 py-3 text-sm font-bold border-b border-gray-100 flex items-center justify-between gap-2">
+                                <span>Notifikasi</span>
+                                <button id="btnNotifMarkAllRead" type="button" onclick="markAllNotificationsRead();" class="text-xs font-bold text-medical-700 bg-gray-50 border border-gray-200 px-3 py-2 rounded-xl hover:bg-gray-100 transition whitespace-nowrap">Tandai dibaca</button>
+                            </div>
+                            <div id="notifPermissionBox" class="hidden px-4 py-3 text-xs text-gray-600 border-b border-gray-100">
+                                <div class="font-bold text-gray-800 mb-1">Notifikasi Perangkat</div>
+                                <div class="mb-2">Izinkan agar pengingat & pesan baru muncul di perangkat.</div>
+                                <button type="button" onclick="requestDeviceNotificationPermission();" class="text-xs font-bold text-white bg-medical-600 px-3 py-2 rounded-xl hover:bg-medical-700 transition">Izinkan</button>
+                            </div>
+                            <div id="headerNotifList" class="max-h-[360px] overflow-y-auto"></div>
+                            <div id="headerNotifEmpty" class="px-4 py-4 text-sm text-gray-500 hidden">Belum ada notifikasi.</div>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                    <button id="headerUserMenuBtn" type="button" onclick="toggleHeaderUserMenu()" class="inline-flex items-center gap-2 text-white/90 hover:text-white bg-white/10 hover:bg-white/15 px-3 py-2 rounded-xl transition" title="Login">
+                        <span class="bg-white/15 w-7 h-7 rounded-full flex items-center justify-center overflow-hidden border border-white/20 flex-shrink-0">
+                            <img id="headerUserAvatar" alt="Foto Profil" class="w-full h-full object-cover hidden" />
+                            <i id="headerUserAvatarIcon" class="fa-solid fa-circle-user text-lg"></i>
+                        </span>
+                        <span id="headerUserLabel" class="text-sm font-bold max-w-[40vw] truncate hidden sm:inline">Login</span>
+                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                    </button>
+                    <div id="headerUserMenu" class="hidden absolute right-0 top-full mt-2 w-44 bg-white text-gray-800 rounded-xl shadow-xl border border-gray-100 overflow-hidden">
+                        <div id="headerUserMenuIdentity" class="px-4 py-3 text-xs text-gray-500 border-b border-gray-100">Login</div>
+                            <button type="button" onclick="goToHelp(); closeHeaderUserMenu();" class="w-full text-left px-4 py-3 text-sm font-bold hover:bg-gray-50 transition flex items-center gap-2">
+                                <i class="fa-solid fa-circle-question text-indigo-600"></i> Help
+                            </button>
+                        <button type="button" onclick="goToMyProfile(); closeHeaderUserMenu();" class="w-full text-left px-4 py-3 text-sm font-bold hover:bg-gray-50 transition flex items-center gap-2">
+                            <i class="fa-solid fa-user-gear text-blue-600"></i> Profil
+                        </button>
+                        <button type="button" onclick="logout(); closeHeaderUserMenu();" class="w-full text-left px-4 py-3 text-sm font-bold text-red-600 hover:bg-red-50 transition flex items-center gap-2">
+                            <i class="fa-solid fa-right-from-bracket"></i> Keluar
+                        </button>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- BURGER MENU DRAWER (UNTUK SEMUA ROLE) -->
+        <div id="drawerMenu" class="fixed inset-0 z-[200] bg-black bg-opacity-40 hidden" onclick="closeDrawerMenu()">
+            <nav class="fixed left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-white shadow-2xl p-6 flex flex-col" onclick="event.stopPropagation()">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-white w-10 h-10 rounded-full flex items-center justify-center overflow-hidden border border-gray-200">
+                        <img src="logo%20pokesban.png" alt="Logo Poltekkes Bandung" class="h-8 w-auto object-contain" loading="lazy" decoding="async">
+                    </div>
+                    <div class="min-w-0">
+                        <div class="font-bold text-lg truncate">InKoLa</div>
+                        <div class="text-xs text-gray-500" id="drawerRoleLabel">Menu</div>
+                    </div>
+                    <button onclick="closeDrawerMenu()" class="ml-auto text-gray-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+                </div>
+
+                <!-- PASIEN -->
+                <div id="drawerGroupPasien" class="hidden flex-col gap-2">
+                    <a href="#" onclick="switchTabPasien('view-beranda', this); closeDrawerMenu();" class="nav-pasien text-gray-400 flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-medical-50 transition"><i class="fa-solid fa-house"></i> Beranda</a>
+                    <a href="#" onclick="switchTabPasien('view-edukasi', this); closeDrawerMenu();" class="nav-pasien text-gray-400 flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-medical-50 transition"><i class="fa-solid fa-book-medical"></i> Edukasi</a>
+                    <a href="#" onclick="switchTabPasien('view-pantau', this); closeDrawerMenu();" class="nav-pasien text-gray-400 flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-medical-50 transition"><i class="fa-solid fa-clipboard-list"></i> Pantau</a>
+                    <a href="#" onclick="switchTabPasien('view-chat', this); closeDrawerMenu();" class="nav-pasien text-gray-400 flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-medical-50 transition"><i class="fa-solid fa-user-nurse"></i> Chat</a>
+                    <a href="#" onclick="switchTabPasien('view-profil', this); loadProfilSaya(); closeDrawerMenu();" class="nav-pasien text-gray-400 flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-medical-50 transition"><i class="fa-solid fa-user-gear"></i> Profil</a>
+                    <a href="#" onclick="switchTabPasien('view-help', this); closeDrawerMenu();" class="nav-pasien text-gray-400 flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-medical-50 transition"><i class="fa-solid fa-circle-question"></i> Help</a>
+                </div>
+
+                <!-- NERS/NAKES -->
+                <div id="drawerGroupNers" class="hidden flex-col gap-2">
+                    <a href="#" onclick="switchTabNers('view-ners-pantau', this); closeDrawerMenu();" class="nav-ners flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-50 font-bold text-gray-500 transition"><i class="fa-solid fa-users"></i> Pantau Pasien</a>
+                    <a href="#" onclick="switchTabNers('view-ners-chat', this); closeDrawerMenu();" class="nav-ners flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-50 font-bold text-gray-500 transition"><i class="fa-regular fa-comments"></i> Chat & Tugas</a>
+                    <a href="#" onclick="switchTabNers('view-ners-edukasi', this); closeDrawerMenu();" class="nav-ners flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-50 font-bold text-gray-500 transition"><i class="fa-solid fa-book-medical text-purple-500"></i> Kelola Edukasi</a>
+                    <a href="#" onclick="switchTabNers('view-ners-profil', this); loadProfilSaya(); closeDrawerMenu();" class="nav-ners flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-50 font-bold text-gray-500 transition"><i class="fa-solid fa-user-gear text-blue-500"></i> Profil Saya</a>
+                    <a href="#" onclick="switchTabNers('view-ners-pengaturan', this); closeDrawerMenu();" class="nav-ners flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-50 font-bold text-gray-500 transition"><i class="fa-solid fa-key text-yellow-500"></i> Kunci API</a>
+                    <a href="#" onclick="switchTabNers('view-ners-help', this); closeDrawerMenu();" class="nav-ners flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-50 font-bold text-gray-500 transition"><i class="fa-solid fa-circle-question text-indigo-600"></i> Help</a>
+                </div>
+
+                <!-- ADMIN -->
+                <div id="drawerGroupAdmin" class="hidden flex-col gap-2">
+                    <a href="#" onclick="switchTabAdmin('view-admin-users', this); closeDrawerMenu();" class="nav-admin flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 font-bold text-slate-700 transition"><i class="fa-solid fa-users-gear"></i> Kelola Pengguna</a>
+                    <a href="#" onclick="switchTabAdmin('view-admin-add', this); closeDrawerMenu();" class="nav-admin flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 font-bold text-slate-700 transition"><i class="fa-solid fa-user-plus"></i> Tambah Pengguna</a>
+                    <a href="#" onclick="switchTabAdmin('view-admin-profil', this); loadProfilSaya(); closeDrawerMenu();" class="nav-admin flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 font-bold text-slate-700 transition"><i class="fa-solid fa-user-gear"></i> Profil Saya</a>
+                    <a href="#" onclick="switchTabAdmin('view-admin-help', this); closeDrawerMenu();" class="nav-admin flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 font-bold text-slate-700 transition"><i class="fa-solid fa-circle-question text-indigo-600"></i> Help</a>
+                </div>
+
+                <button onclick="logout(); closeDrawerMenu();" class="mt-auto text-left px-3 py-2 text-red-500 hover:bg-red-50 rounded-lg font-bold transition flex items-center gap-2"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>
+            </nav>
+        </div>
+
+    <!-- MODAL PEMBACA ARTIKEL EDUKASI -->
+    <div id="modalEdukasiFull" class="fixed inset-0 bg-black bg-opacity-50 z-[100] hidden items-end sm:items-center justify-center transition-opacity">
+        <div class="bg-white w-full max-w-2xl sm:rounded-2xl rounded-t-3xl h-[85vh] sm:h-[80vh] flex flex-col shadow-2xl transform transition-transform translate-y-full" id="modalEdukasiContentBox">
+            <div class="p-4 border-b flex justify-between items-center bg-gray-50 rounded-t-3xl sm:rounded-t-2xl">
+                <h3 class="font-bold text-gray-800 text-lg truncate pr-4" id="modalEdukasiTitle">Judul Artikel</h3>
+                <div class="flex gap-2 flex-shrink-0">
+                        <select id="tts-narrator-edukasi" class="border rounded px-2 py-1 text-xs mr-2">
+                            <option value="perempuan">Perempuan</option>
+                            <option value="laki-laki">Laki-laki</option>
+                        </select>
+                    <button onclick="bacakanArtikelTts(this)" id="btnBacakanArtikel" class="bg-blue-100 hover:bg-blue-200 text-blue-600 w-8 h-8 rounded-full flex items-center justify-center transition" title="Bacakan Artikel ini">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <button onclick="tutupModalEdukasi()" class="bg-gray-200 hover:bg-red-100 text-gray-600 hover:text-red-600 w-8 h-8 rounded-full flex items-center justify-center transition" title="Tutup">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6 overflow-y-auto flex-1 rich-text-content" id="modalEdukasiBody"></div>
+        </div>
+    </div>
+
+    <!-- MODAL ADMIN: EDIT USER -->
+    <div id="modalAdminEditUser" class="fixed inset-0 bg-black bg-opacity-50 z-[110] hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl relative flex flex-col max-h-[90vh]">
+            <div class="p-4 border-b border-gray-100 flex justify-between items-center bg-slate-50 rounded-t-2xl">
+                <h3 class="font-bold text-gray-800 text-lg"><i class="fa-solid fa-user-pen text-slate-600 mr-2"></i>Edit Pengguna</h3>
+                <button onclick="tutupModalEditUser()" class="text-gray-400 hover:text-red-500 transition"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-5 overflow-y-auto">
+                <form id="formEditUserAdmin" onsubmit="simpanEditUserAdmin(event)" class="space-y-4">
+                    <input type="hidden" id="editUserIdAdmin">
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-1 text-sm">Nama Lengkap</label>
+                        <input type="text" id="editUserNama" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-slate-500 focus:outline-none transition text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-1 text-sm">NIK (Sesuai KTP)</label>
+                        <input type="number" id="editUserNik" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-slate-500 focus:outline-none transition text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-1 text-sm">Email / Username Login</label>
+                        <input type="text" id="editUserEmail" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-slate-500 focus:outline-none transition text-sm">
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/2">
+                            <label class="block text-gray-700 font-bold mb-1 text-sm">Peran</label>
+                            <select id="editUserPeran" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-slate-500 focus:outline-none transition text-sm">
+                                <option value="pasien">Pasien</option>
+                                <option value="ners">Ners</option>
+                                <option value="nakes">Tenaga Kesehatan (Umum)</option>
+                                <option value="dokter">Dokter</option>
+                                <option value="dokter_gigi">Dokter Gigi</option>
+                                <option value="terapis_gigi">Terapis Gigi</option>
+                                <option value="bidan">Bidan</option>
+                                <option value="farmasis">Farmasis / Apoteker</option>
+                                <option value="ahli_gizi">Ahli Gizi</option>
+                                <option value="analis_lab">Analis Laboratorium</option>
+                                <option value="fisioterapis">Fisioterapis</option>
+                                <option value="psikolog">Psikolog</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="w-1/2">
+                            <label class="block text-gray-700 font-bold mb-1 text-sm">Gender</label>
+                            <select id="editUserGender" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-slate-500 focus:outline-none transition text-sm">
+                                <option value="L">Laki-laki</option>
+                                <option value="P">Perempuan</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-1 text-sm">Reset Kata Sandi</label>
+                        <input type="password" id="editUserPassword" placeholder="Kosongkan jika tidak ingin diubah" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-slate-500 focus:outline-none transition text-sm">
+                    </div>
+                    <button type="submit" id="btnSimpanEditUser" class="w-full bg-slate-800 text-white font-bold text-lg py-3 rounded-xl hover:bg-slate-900 transition shadow-md mt-4">
+                        Simpan Perubahan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL NERS: KELOLA TUGAS HARIAN PASIEN -->
+    <div id="modalKelolaTugas" class="fixed inset-0 bg-black bg-opacity-50 z-[120] hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl relative flex flex-col max-h-[90vh] overflow-hidden">
+            <div class="p-5 border-b border-gray-100 flex justify-between items-center bg-medical-50">
+                <div>
+                    <h3 class="font-bold text-medical-800 text-lg"><i class="fa-solid fa-list-check mr-2"></i>Kelola Tugas Pasien</h3>
+                    <p class="text-xs text-medical-600 mt-1" id="labelTugasPasienName"></p>
+                </div>
+                <button onclick="tutupModalTugas()" class="text-gray-400 hover:text-red-500 transition"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            
+            <div class="p-5 overflow-y-auto flex-1 bg-gray-50">
+                <!-- AI Button -->
+                <button onclick="rekomendasiTugasAI()" id="btnAITugas" class="w-full mb-5 bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold py-3 rounded-xl hover:opacity-90 transition shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Minta AI Racik Tugas Harian
+                </button>
+
+                <!-- List Current Tasks -->
+                <h4 class="font-bold text-gray-700 mb-3 text-sm border-b pb-2">Daftar Tugas Saat Ini:</h4>
+                <div id="listTugasNers" class="space-y-2 mb-6">
+                    <!-- Dimuat via JS -->
+                </div>
+
+                <!-- Form Tambah Tugas Manual -->
+                <form id="formTambahTugas" onsubmit="simpanTugasNers(event)" class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                    <h4 class="font-bold text-gray-700 mb-3 text-sm"><i class="fa-solid fa-plus-circle text-medical-500 mr-1"></i> Tambah Tugas Manual</h4>
+                    <div class="space-y-3">
+                        <div>
+                            <input type="text" id="inputNamaTugas" required placeholder="Contoh: Minum Obat Metformin" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:border-medical-500 focus:outline-none text-sm">
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="time" id="inputWaktuTugas" required class="w-1/3 px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:border-medical-500 focus:outline-none text-sm">
+                            <button type="submit" id="btnSimpanTugas" class="w-2/3 bg-medical-600 text-white font-bold py-2 rounded-lg hover:bg-medical-700 transition">Tambahkan</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. HALAMAN LOGIN UTAMA -->
+    <div id="view-login" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-3xl shadow-xl w-full max-w-md border border-gray-100">
+            <div class="text-center mb-8">
+                <div class="bg-medical-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-medical-600 text-4xl">
+                    <i class="fa-solid fa-notes-medical"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-800">InKoLa</h1>
+                <p class="text-gray-500 text-sm mt-1 text-center leading-relaxed">Sistem Informasi, Komunikasi & Tatakelola<br><span class="text-medical-600 font-bold">Nursing Self-Care Assistant</span></p>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-5">
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">Email / Username</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="username" required placeholder="Masukkan email..." class="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">Kata Sandi</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="password" id="password" required placeholder="••••••••" class="w-full pl-12 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition">
+                        <button type="button" onclick="toggleLoginPassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 transition" title="Lihat/Sembunyikan">
+                            <i id="loginPasswordToggleIcon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">Captcha</label>
+                    <div class="flex items-center gap-2">
+                        <div class="flex-1 flex items-center justify-between bg-gray-50 border border-gray-200 rounded-xl px-4 py-3">
+                            <div class="text-sm font-bold text-gray-700" id="loginCaptchaQuestion">Memuat...</div>
+                            <button type="button" onclick="refreshLoginCaptcha()" class="text-gray-500 hover:text-gray-700 transition" title="Refresh captcha">
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </button>
+                        </div>
+                        <input type="text" id="loginCaptchaAnswer" inputmode="numeric" autocomplete="off" placeholder="Jawab" class="w-28 px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition" />
+                    </div>
+                    <div class="text-[11px] text-gray-500 mt-1">Ketik jawaban sesuai soal.</div>
+                </div>
+                
+                <button type="submit" id="btnLogin" class="w-full bg-medical-600 text-white font-bold text-lg py-3 rounded-xl hover:bg-medical-700 transition shadow-md mt-6">
+                    Masuk ke Sistem
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center border-t border-gray-100 pt-5">
+                <p class="text-sm text-gray-500">Pasien baru InKoLa?</p>
+                <button onclick="showRegister()" class="mt-2 text-medical-600 font-bold hover:text-medical-700 transition flex items-center justify-center w-full">
+                    Pendaftaran Pasien <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1B. HALAMAN PENDAFTARAN -->
+    <div id="view-register" class="hidden min-h-screen flex items-center justify-center p-4 py-8">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl w-full max-w-md border border-gray-100 relative">
+            <button onclick="showLogin()" class="absolute top-5 left-5 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-medical-600 hover:text-white transition">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div class="text-center mb-6 mt-4">
+                <h2 class="text-2xl font-bold text-gray-800">Daftar Pasien</h2>
+                <p class="text-gray-500 text-xs mt-1">Gunakan NIK dan Nama sesuai KTP<br>untuk persiapan integrasi Satu Sehat</p>
+            </div>
+
+            <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 font-bold mb-1 text-sm">NIK (Sesuai KTP)</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-id-card absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="number" id="regNik" required placeholder="16 Digit NIK" class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-bold mb-1 text-sm">Nama Lengkap</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="regNama" required placeholder="Sesuai KTP" class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition text-sm">
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-1/2">
+                        <label class="block text-gray-700 font-bold mb-1 text-sm">Email Aktif</label>
+                        <input type="email" id="regEmail" required placeholder="budi@mail.com" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition text-sm">
+                    </div>
+                    <div class="w-1/2">
+                        <label class="block text-gray-700 font-bold mb-1 text-sm">Jenis Kelamin</label>
+                        <select id="regGender" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition text-sm appearance-none cursor-pointer">
+                            <option value="L">Laki-laki</option>
+                            <option value="P">Perempuan</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-bold mb-1 text-sm">Kata Sandi</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="password" id="regPassword" required placeholder="Minimal 6 karakter" minlength="6" class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition text-sm">
+                    </div>
+                </div>
+                
+                <button type="submit" id="btnRegister" class="w-full bg-medical-600 text-white font-bold text-lg py-3 rounded-xl hover:bg-medical-700 transition shadow-md mt-6">
+                    Buat Akun Baru
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. DASHBOARD PASIEN -->
+    <div id="dashboard-pasien" class="hidden">
+        <div class="mobile-container">
+            <main class="p-5 flex flex-col gap-6 min-h-[calc(100dvh-56px)]">
+                <div id="view-beranda" class="view-pasien block space-y-5">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-gray-500">Halo,</p>
+                                <h2 class="text-2xl font-bold text-gray-800" id="display-nama-pasien">Pasien</h2>
+                            </div>
+                            <button onclick="openDrawerMenu()" class="text-medical-600 bg-medical-50 hover:bg-medical-100 px-4 py-2 rounded-xl font-bold transition">
+                                Menu
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-gray-800">Grafik Gula Darah Harian</h3>
+                            <div class="text-xs text-gray-500">Terakhir: <span id="last-gd-value-home" class="font-bold text-gray-800">-</span></div>
+                        </div>
+                        <div class="mt-3">
+                            <canvas id="bloodSugarChartHome" height="120"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-gray-800">Tugas Harian</h3>
+                        </div>
+                        <div id="list-tugas-pasien" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <div id="view-edukasi" class="view-pasien hidden space-y-4">
+                    <div id="bannerEdukasiKhusus" class="hidden bg-purple-50 border border-purple-200 text-purple-800 p-3 rounded-xl text-sm">
+                        <i class="fa-solid fa-star mr-1"></i> Ada materi edukasi khusus untuk Anda.
+                    </div>
+                    <div id="edukasiContainer" class="space-y-3"></div>
+                </div>
+
+                <div id="view-pantau" class="view-pasien hidden space-y-5">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-gray-800">Grafik Gula Darah</h3>
+                            <div class="text-xs text-gray-500">Terakhir: <span id="last-gd-value" class="font-bold text-gray-800">-</span></div>
+                        </div>
+                        <div class="mt-3">
+                            <canvas id="bloodSugarChart" height="120"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <div id="bloodSugarAiTitle" class="font-bold text-gray-800">Analisis AI Gula Darah (Sementara)</div>
+                                <div class="text-xs text-gray-500 mt-1">Interpretasi tren, red flags, dan saran self-care berbasis catatan terbaru.</div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="button" id="btnGenerateBloodSugarAI" onclick="generateBloodSugarAiForPasien()" class="text-xs font-bold text-white bg-purple-600 px-3 py-2 rounded-xl hover:bg-purple-700 transition">Buat Analisis AI</button>
+                            </div>
+                        </div>
+                        <div id="bloodSugarAiStatus" class="text-xs"></div>
+                        <div id="bloodSugarAiOutput" class="text-sm text-gray-700"></div>
+                        <div class="text-[11px] text-gray-500">Catatan: Output AI bersifat pendukung dan bukan pengganti pemeriksaan klinis.</div>
+                    </div>
+
+                    <form onsubmit="simpanGD(event)" class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+                        <label class="block text-gray-700 font-bold text-sm">Catat Gula Darah (mg/dL)</label>
+                        <div class="flex gap-2">
+                            <input type="number" id="inputGD" required class="flex-1 px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition" placeholder="Contoh: 120">
+                            <button type="submit" id="btnSimpanGD" class="bg-medical-600 text-white px-5 rounded-xl font-bold hover:bg-medical-700 transition">Simpan</button>
+                        </div>
+                    </form>
+
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <h3 class="font-bold text-gray-800">Skrining Kesehatan Gigi &amp; Mulut</h3>
+                                <p class="text-xs text-gray-500 mt-1">Isi skrining singkat untuk membantu Ners/Terapis Gigi menentukan tindak lanjut.</p>
+                            </div>
+                            <div id="skriningGigiLastBadge" class="text-xs text-gray-500 text-right"></div>
+                        </div>
+
+                        <div id="skriningGigiLastSummary" class="hidden bg-gray-50 border border-gray-200 rounded-xl p-4 text-sm text-gray-700"></div>
+
+                        <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                            <div class="flex items-center justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-gray-800">Riwayat Skrining</div>
+                                    <div class="text-xs text-gray-500 mt-1">Menampilkan hingga 20 skrining terakhir.</div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button type="button" id="btnToggleSkriningGigiHistory" onclick="toggleSkriningGigiSection('skriningGigiHistoryBody','btnToggleSkriningGigiHistory')" class="md:hidden text-xs font-bold text-gray-700 bg-white border border-gray-200 px-3 py-2 rounded-xl hover:bg-gray-100 transition">Lihat</button>
+                                    <button type="button" onclick="loadSkriningGigiPasien()" class="text-xs font-bold text-medical-700 bg-white border border-gray-200 px-3 py-2 rounded-xl hover:bg-gray-100 transition">Refresh</button>
+                                </div>
+                            </div>
+                            <div id="skriningGigiHistoryBody" class="hidden md:block">
+                                <div id="skriningGigiHistoryList" class="mt-3 space-y-2"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                            <div class="flex items-center justify-between gap-3">
+                                <div>
+                                    <div id="skriningGigiAiTitle" class="font-bold text-gray-800">Analisis AI (Sementara)</div>
+                                    <div class="text-xs text-gray-500 mt-1">Diagnosis sementara, goals, dan asuhan mandiri berbasis hasil skrining.</div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button type="button" id="btnToggleSkriningGigiAi" onclick="toggleSkriningGigiSection('skriningGigiAiBody','btnToggleSkriningGigiAi')" class="md:hidden text-xs font-bold text-gray-700 bg-white border border-gray-200 px-3 py-2 rounded-xl hover:bg-gray-100 transition">Lihat</button>
+                                    <button type="button" id="btnGenerateDentalAI" onclick="generateDentalAiForPasien()" class="text-xs font-bold text-white bg-purple-600 px-3 py-2 rounded-xl hover:bg-purple-700 transition">Buat Analisis AI</button>
+                                    <button type="button" id="btnPrintDentalSummary" onclick="printDentalSummary('pasien')" class="text-xs font-bold text-gray-700 bg-white border border-gray-200 px-3 py-2 rounded-xl hover:bg-gray-100 transition">Print/Export</button>
+                                </div>
+                            </div>
+                            <div id="skriningGigiAiBody" class="hidden md:block">
+                                <div id="skriningGigiAiOutput" class="mt-3 text-sm text-gray-700"></div>
+                                <div class="text-[11px] text-gray-500 mt-3">Catatan: Output AI bersifat pendukung dan bukan pengganti pemeriksaan klinis.</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <div class="font-bold text-gray-800">Form Skrining</div>
+                                <div class="text-xs text-gray-500 mt-1">Isi atau perbarui jawaban bila ada perubahan keluhan.</div>
+                            </div>
+                            <button type="button" id="btnToggleSkriningGigiForm" onclick="toggleSkriningGigiSection('skriningGigiFormBody','btnToggleSkriningGigiForm')" class="md:hidden text-xs font-bold text-gray-700 bg-white border border-gray-200 px-3 py-2 rounded-xl hover:bg-gray-100 transition">Tutup</button>
+                        </div>
+
+                        <div id="skriningGigiFormBody">
+                        <form id="formSkriningGigi" onsubmit="simpanSkriningGigi(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                                    <label class="block text-gray-700 font-bold text-sm mb-2">1) Nyeri gigi saat ini?</label>
+                                    <div class="flex items-center gap-6 text-sm">
+                                        <label class="inline-flex items-center gap-2"><input type="radio" name="dg_nyeri" value="ya" onchange="toggleSkriningGigiFollowups()"> Ya</label>
+                                        <label class="inline-flex items-center gap-2"><input type="radio" name="dg_nyeri" value="tidak" onchange="toggleSkriningGigiFollowups()" checked> Tidak</label>
+                                    </div>
+                                    <div id="followNyeri" class="mt-3 hidden">
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <div>
+                                                <label class="block text-gray-600 font-bold text-xs mb-1">Skala nyeri (0–10)</label>
+                                                <input type="number" id="dg_nyeri_skala" min="0" max="10" class="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition" placeholder="Contoh: 7">
+                                            </div>
+                                            <div>
+                                                <label class="block text-gray-600 font-bold text-xs mb-1">Lokasi</label>
+                                                <input type="text" id="dg_nyeri_lokasi" class="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition" placeholder="Contoh: gigi geraham kanan bawah">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                                    <label class="block text-gray-700 font-bold text-sm mb-2">2) Ada bengkak pada gusi/pipi?</label>
+                                    <div class="flex items-center gap-6 text-sm">
+                                        <label class="inline-flex items-center gap-2"><input type="radio" name="dg_bengkak" value="ya"> Ya</label>
+                                        <label class="inline-flex items-center gap-2"><input type="radio" name="dg_bengkak" value="tidak" checked> Tidak</label>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-2">Jika ya dan nyeri berat, biasanya perlu pemeriksaan segera.</p>
+                                </div>
+
+                                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                                    <label class="block text-gray-700 font-bold text-sm mb-2">3) Gusi berdarah saat sikat gigi?</label>
+                                    <div class="flex items-center gap-6 text-sm">
+                                        <label class="inline-flex items-center gap-2"><input type="radio" name="dg_gusi_berdarah" value="ya"> Ya</label>
+                                        <label class="inline-flex items-center gap-2"><input type="radio" name="dg_gusi_berdarah" value="tidak" checked> Tidak</label>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                                    <label class="block text-gray-700 font-bold text-sm mb-2">4) Bau mulut mengganggu?</label>
+                                    <div class="flex items-center gap-6 text-sm">
+                                        <label class="inline-flex items-center gap-2"><input type="radio" name="dg_bau_mulut" value="ya"> Ya</label>
+                                        <label class="inline-flex items-center gap-2"><input type="radio" name="dg_bau_mulut" value="tidak" checked> Tidak</label>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                                    <label class="block text-gray-700 font-bold text-sm mb-2">5) Ada gigi goyang?</label>
+                                    <div class="flex items-center gap-6 text-sm">
+                                        <label class="inline-flex items-center gap-2"><input type="radio" name="dg_gigi_goyang" value="ya"> Ya</label>
+                                        <label class="inline-flex items-center gap-2"><input type="radio" name="dg_gigi_goyang" value="tidak" checked> Tidak</label>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                                    <label class="block text-gray-700 font-bold text-sm mb-2">6) Ada sariawan/luka di mulut?</label>
+                                    <div class="flex items-center gap-6 text-sm">
+                                        <label class="inline-flex items-center gap-2"><input type="radio" name="dg_luka_mulut" value="ya" onchange="toggleSkriningGigiFollowups()"> Ya</label>
+                                        <label class="inline-flex items-center gap-2"><input type="radio" name="dg_luka_mulut" value="tidak" onchange="toggleSkriningGigiFollowups()" checked> Tidak</label>
+                                    </div>
+                                    <div id="followLuka" class="mt-3 hidden">
+                                        <label class="block text-gray-600 font-bold text-xs mb-1">Sudah berapa lama?</label>
+                                        <select id="dg_luka_durasi" class="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition">
+                                            <option value="<1_minggu">&lt; 1 minggu</option>
+                                            <option value="1_2_minggu">1–2 minggu</option>
+                                            <option value=">2_minggu">&gt; 2 minggu</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                                <label class="block text-gray-700 font-bold text-sm mb-2">Kebiasaan perawatan gigi</label>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                                    <label class="inline-flex items-center gap-2"><input type="checkbox" id="dg_sikat_2x"> Sikat gigi 2x/hari</label>
+                                    <label class="inline-flex items-center gap-2"><input type="checkbox" id="dg_bersihkan_lidah"> Bersihkan lidah</label>
+                                    <label class="inline-flex items-center gap-2"><input type="checkbox" id="dg_benang_gigi"> Benang gigi / interdental</label>
+                                    <label class="inline-flex items-center gap-2"><input type="checkbox" id="dg_kumur_fluoride"> Kumur fluoride (jika ada)</label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 font-bold text-sm mb-2">Terakhir kontrol ke dokter gigi</label>
+                                    <select id="dg_kontrol_terakhir" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition">
+                                        <option value="<6_bulan">&lt; 6 bulan terakhir</option>
+                                        <option value="6_12_bulan">6–12 bulan</option>
+                                        <option value=">1_tahun">&gt; 1 tahun</option>
+                                        <option value="tidak_pernah">Tidak pernah</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-bold text-sm mb-2">Catatan tambahan (opsional)</label>
+                                    <input type="text" id="dg_catatan" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition" placeholder="Contoh: gigi berlubang sudah lama">
+                                </div>
+                            </div>
+
+                            <button type="submit" id="btnSimpanSkriningGigi" class="w-full bg-medical-600 text-white font-bold text-lg py-3 rounded-xl hover:bg-medical-700 transition shadow-md">
+                                <span id="textBtnSimpanSkriningGigi">Simpan Skrining</span>
+                            </button>
+                        </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-chat" class="view-pasien hidden flex flex-col flex-1 min-h-0">
+                <div class="mb-4 flex-shrink-0 flex items-center bg-medical-50 p-3 rounded-xl border border-medical-100 sticky top-14 z-[140]">
+                    <div class="bg-white text-medical-600 w-10 h-10 rounded-full flex items-center justify-center text-lg mr-3 shadow-sm"><i class="fa-solid fa-user-nurse"></i></div>
+                    <div class="flex-1">
+                        <select id="selectNers" onchange="gantiNers()" class="font-bold text-gray-800 bg-transparent focus:outline-none appearance-none cursor-pointer w-full text-lg">
+                            <option value="">Memuat data Ners...</option>
+                        </select>
+                        <p id="statusIndicatorNers" class="text-sm text-gray-500 font-medium mt-0.5"><i class="fa-solid fa-circle text-[10px] mr-1"></i> Memeriksa status...</p>
+                    </div>
+                </div>
+
+                <div id="tips-komunikasi-wrapper" class="flex-shrink-0 bg-blue-50 text-blue-800 p-3 mb-4 rounded-xl text-xs flex items-start gap-2 border border-blue-100 shadow-sm relative">
+                    <i class="fa-solid fa-circle-info mt-0.5 text-blue-500 text-sm"></i>
+                    <div class="flex-1 pr-6">
+                        <p class="leading-relaxed"><strong>Tips Komunikasi:</strong> Kirim <i class="fa-solid fa-camera text-blue-500 mx-1"></i> <b>Foto</b> kondisi Anda, atau mulai <i class="fa-solid fa-video text-green-500 mx-1"></i> <b>Video Call</b> langsung dengan Perawat.</p>
+                    </div>
+                    <button onclick="document.getElementById('tips-komunikasi-wrapper').style.display='none'" class="text-gray-400 hover:text-red-500 absolute top-2 right-2" aria-label="Tutup tips"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div id="chatContainerPasien" class="flex-1 min-h-0 overflow-y-auto bg-gray-50 p-4 pb-32 rounded-xl border border-gray-100 flex flex-col"></div>
+
+                <div class="h-24 flex-shrink-0" aria-hidden="true"></div>
+
+                <div id="chatInputBarPasien" class="fixed bottom-0 left-0 right-0 z-[160] bg-white border-t border-gray-100">
+                    <div class="w-full px-5 pt-3 pb-[env(safe-area-inset-bottom)]">
+                        <div class="flex gap-2 items-end">
+                            <button onclick="bukaKamera()" class="bg-blue-100 text-blue-600 w-11 h-11 rounded-xl hover:bg-blue-200 transition flex items-center justify-center shadow-sm border border-blue-200 flex-shrink-0" title="Kirim foto">
+                                <i class="fa-solid fa-camera text-lg"></i>
+                            </button>
+                            <input type="file" id="inputFotoPasien" accept="image/*" capture="environment" class="hidden" onchange="prosesFotoUpload(event)">
+                            
+                            <button onclick="mulaiVideoCallPasien()" class="bg-green-100 text-green-600 w-11 h-11 rounded-xl hover:bg-green-200 transition flex items-center justify-center shadow-sm border border-green-200 flex-shrink-0" title="Mulai video call">
+                                <i class="fa-solid fa-video text-lg"></i>
+                            </button>
+                            
+                            <button id="btnVoiceInput" onclick="toggleVoiceInput()" class="bg-gray-100 text-gray-600 w-11 h-11 rounded-xl hover:bg-gray-200 transition flex items-center justify-center shadow-sm border border-gray-200 flex-shrink-0" title="Input suara">
+                                <i class="fa-solid fa-microphone text-lg"></i>
+                            </button>
+                            
+                            <textarea id="chatInputPasien" rows="1" placeholder="Ketik pesan..." class="flex-1 p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-medical-500 text-base leading-relaxed min-h-[44px] max-h-32 overflow-y-auto resize-none" style="min-width:0;width:100%"></textarea>
+                            
+                            <button onclick="kirimPesanPasien()" class="bg-medical-600 text-white w-11 h-11 rounded-xl hover:bg-medical-700 transition flex items-center justify-center shadow-sm flex-shrink-0" title="Kirim">
+                                <i class="fa-solid fa-paper-plane text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                <div id="view-profil" class="view-pasien hidden space-y-5">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Profil Saya</h2>
+                <form onsubmit="simpanProfilSaya(event, 'pasien')" class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-1 text-sm">Foto Profil</label>
+                        <div class="flex items-center gap-3">
+                            <img id="profilFotoPreview_pasien" class="w-14 h-14 rounded-full object-cover border border-gray-200 hidden" alt="Preview Foto" />
+                            <div class="flex-1">
+                                <input id="profilFotoFile_pasien" type="file" accept="image/*" onchange="onProfilFotoSelected('pasien', this)" class="block w-full text-sm text-gray-700 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-bold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200" />
+                                <input type="hidden" id="profilFotoUrl_pasien" />
+                                <div class="text-[11px] text-gray-500 mt-1">Format gambar JPG/PNG, maksimal ~5MB.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-1 text-sm">Nama Lengkap</label>
+                        <input type="text" id="profilNama_pasien" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-1 text-sm">NIK KTP</label>
+                        <input type="number" id="profilNik_pasien" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-1 text-sm">Email Login</label>
+                        <input type="text" id="profilEmail_pasien" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-1 text-sm">Jenis Kelamin</label>
+                        <select id="profilGender_pasien" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition text-sm appearance-none cursor-pointer">
+                            <option value="L">Laki-laki</option>
+                            <option value="P">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="pt-2 border-t border-gray-100 mt-2">
+                        <label class="block text-gray-700 font-bold mb-1 text-sm">Reset Kata Sandi</label>
+                        <input type="password" id="profilPassword_pasien" placeholder="Kosongkan jika tidak diubah" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-medical-500 focus:outline-none transition text-sm">
+                    </div>
+                    <button type="submit" id="btnSimpanProfil_pasien" class="w-full bg-medical-600 text-white font-bold text-lg py-3 rounded-xl hover:bg-medical-700 transition shadow-md mt-4">
+                        Perbarui Profil
+                    </button>
+                </form>
+            </div>
+
+            <div id="view-help" class="view-pasien hidden space-y-5">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 class="text-2xl font-bold text-gray-800">Help & Panduan Penggunaan</h2>
+                    <p class="text-sm text-gray-500 mt-1">Panduan singkat fitur InKoLa untuk Pasien.</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+                    <div class="font-bold text-gray-800"><i class="fa-solid fa-bolt text-yellow-600 mr-2"></i>Mulai Cepat (3–5 menit)</div>
+                    <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                        <li>Login → isi <b>Captcha</b>.</li>
+                        <li>Buka <b>Pantau</b> → catat gula darah.</li>
+                        <li>Klik <b>Buat Analisis AI</b> (jika tersedia).</li>
+                        <li>Jika ada tombol <b>Setuju → Jadikan Tugas Harian</b>, klik untuk menambahkan rencana ke <b>Beranda</b>.</li>
+                        <li>Buka <b>Chat</b> untuk tindak lanjut dengan Ners/Nakes.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                    <div class="font-bold text-gray-800"><i class="fa-solid fa-compass text-indigo-600 mr-2"></i>Skenario 1 — Login & Navigasi</div>
+                    <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                        <li>Masukkan email/username dan kata sandi. Gunakan ikon <b>mata</b> untuk melihat/menyembunyikan password.</li>
+                        <li>Isi <b>Captcha</b> (pertanyaan hitung). Jika berubah/bermasalah, tekan tombol <b>Refresh</b>.</li>
+                        <li>Setelah login, gunakan tombol <b>Menu</b> untuk pindah halaman: Beranda, Pantau, Edukasi, Chat, Profil, Help.</li>
+                        <li>Ikon profil di kanan atas berisi akses cepat: <b>Help</b>, <b>Profil</b>, <b>Keluar</b>.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                    <div class="font-bold text-gray-800"><i class="fa-solid fa-house text-medical-600 mr-2"></i>Skenario 2 — Beranda (Grafik & Tugas)</div>
+                    <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                        <li>Lihat <b>Grafik Gula Darah Harian</b> dan nilai terakhir.</li>
+                        <li>Centang <b>Tugas Harian</b> yang direkomendasikan.</li>
+                        <li>Jika Anda menekan tombol <b>Setuju → Jadikan Tugas Harian</b> pada hasil analisis AI, tugas akan otomatis muncul di sini.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                    <div class="font-bold text-gray-800"><i class="fa-solid fa-clipboard-list text-medical-600 mr-2"></i>Skenario 3 — Pantau (Gula Darah + AI)</div>
+                    <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                        <li>Isi angka pada form <b>Catat Gula Darah (mg/dL)</b> → klik <b>Simpan</b>.</li>
+                        <li>Jika tombol <b>Buat Analisis AI</b> tersedia, klik untuk meminta analisis tren + red flags + edukasi self-care.</li>
+                        <li>Jika tombol berubah menjadi <b>Sudah Dianalisis (isi data baru)</b>, artinya analisis masih up-to-date. Catat gula darah baru untuk analisis berikutnya.</li>
+                        <li>Jika tersedia tombol <b>Setuju → Jadikan Tugas Harian</b>, klik untuk menambahkan rencana asuhan mandiri ke checklist tugas di <b>Beranda</b>.</li>
+                    </ol>
+                    <div class="text-[11px] text-gray-500">Catatan: Output AI bersifat pendukung dan bukan pengganti pemeriksaan klinis.</div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                    <div class="font-bold text-gray-800"><i class="fa-solid fa-tooth text-indigo-600 mr-2"></i>Skenario 4 — Skrining Gigi &amp; Mulut + Print/Export</div>
+                    <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                        <li>Isi <b>Form Skrining</b> sesuai keluhan (bisa diperbarui bila ada perubahan).</li>
+                        <li>Klik <b>Buat Analisis AI</b> pada bagian skrining untuk melihat diagnosis sementara dan anjuran asuhan mandiri.</li>
+                        <li>Gunakan tombol <b>Print/Export</b> untuk mencetak/menyimpan ringkasan bila diperlukan.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                    <div class="font-bold text-gray-800"><i class="fa-solid fa-comments text-medical-600 mr-2"></i>Skenario 5 — Chat, Foto, &amp; Video Call</div>
+                    <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                        <li>Buka menu <b>Chat</b>, lalu ketik pesan untuk Ners/Nakes.</li>
+                        <li>Gunakan tombol <b>kamera</b> untuk mengirim foto kondisi (jika diperlukan).</li>
+                        <li>Gunakan tombol <b>mikrofon</b> untuk input suara (jika tersedia pada perangkat/browser Anda).</li>
+                        <li>Gunakan tombol <b>Video Call</b> bila fitur panggilan sedang diaktifkan.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                    <div class="font-bold text-gray-800"><i class="fa-solid fa-book-medical text-purple-600 mr-2"></i>Skenario 6 — Edukasi &amp; Bacakan (TTS)</div>
+                    <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                        <li>Buka menu <b>Edukasi</b> untuk membaca materi umum maupun materi khusus dari Ners.</li>
+                        <li>Klik artikel untuk membuka detail.</li>
+                        <li>Jika tersedia, gunakan tombol <b>Bacakan</b> untuk mendengarkan artikel.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                    <div class="font-bold text-gray-800"><i class="fa-solid fa-user-gear text-blue-600 mr-2"></i>Skenario 7 — Profil (Foto &amp; Reset Password)</div>
+                    <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                        <li>Buka menu <b>Profil</b>.</li>
+                        <li>Unggah <b>Foto Profil</b> (JPG/PNG).</li>
+                        <li>Untuk ganti password: isi kolom <b>Reset Kata Sandi</b> (jangan kosong) lalu klik <b>Perbarui Profil</b>.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+                    <div class="font-bold text-gray-800"><i class="fa-solid fa-wrench text-gray-600 mr-2"></i>Troubleshooting Cepat</div>
+                    <ul class="list-disc ml-5 text-sm text-gray-700 space-y-1">
+                        <li><b>Captcha tidak muncul / “Captcha belum siap”</b>: tekan <b>Refresh</b> captcha, lalu coba login lagi.</li>
+                        <li><b>Tombol “Buat Analisis AI” hilang</b>: catat gula darah minimal 1 kali terlebih dahulu.</li>
+                        <li><b>Tombol AI nonaktif</b>: biasanya karena analisis masih terbaru. Catat gula darah baru untuk mengaktifkan analisis berikutnya.</li>
+                        <li><b>AI error / quota</b>: pastikan API key aktif (ditangani oleh Ners/Nakes). Coba ulang beberapa saat.</li>
+                        <li><b>Foto profil gagal upload</b>: coba file lebih kecil, cek koneksi, lalu ulangi.</li>
+                    </ul>
+                </div>
+            </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 3. DASHBOARD PERAWAT (Antarmuka Tablet/PC) -->
+    <div id="dashboard-ners" class="hidden flex flex-col md:flex-row">
+        <aside class="hidden w-full md:w-64 bg-white border-r border-gray-200 min-h-screen p-5 flex-col">
+            <div class="flex items-center gap-3 mb-8 pb-4 border-b border-gray-100">
+                <div class="bg-medical-100 text-medical-600 w-12 h-12 rounded-full flex items-center justify-center text-xl"><i class="fa-solid fa-user-nurse"></i></div>
+                <div>
+                    <h2 class="font-bold text-gray-800" id="display-nama-ners">Ners</h2>
+                    <p class="text-xs text-medical-600 font-bold">Edukator</p>
+                    <button id="btnStatusNers" onclick="toggleOnlineStatus()" class="text-xs font-bold text-gray-400 mt-1 flex items-center hover:text-green-600 transition" title="Klik untuk ubah status">
+                        <i class="fa-solid fa-toggle-off text-lg mr-1"></i>
+                    </button>
+                </div>
+            </div>
+            <nav class="space-y-2 flex-1">
+                <a href="#" id="nav-ners-pantau" onclick="switchTabNers('view-ners-pantau', this)" class="nav-ners block px-4 py-3 bg-medical-50 text-medical-700 rounded-xl font-bold transition"><i class="fa-solid fa-users mr-2"></i> Pantau Pasien</a>
+                <a href="#" id="nav-ners-chat" onclick="switchTabNers('view-ners-chat', this)" class="nav-ners block px-4 py-3 text-gray-500 hover:bg-gray-50 rounded-xl font-bold transition"><i class="fa-regular fa-comments mr-2"></i> Chat & Tugas Pasien</a>
+                <a href="#" id="nav-ners-edukasi" onclick="switchTabNers('view-ners-edukasi', this)" class="nav-ners block px-4 py-3 text-gray-500 hover:bg-gray-50 rounded-xl font-bold transition mt-4 border-t border-gray-100 pt-5"><i class="fa-solid fa-book-medical mr-2 text-purple-500"></i> Kelola Edukasi</a>
+                <a href="#" id="nav-ners-profil" onclick="switchTabNers('view-ners-profil', this); loadProfilSaya();" class="nav-ners block px-4 py-3 text-gray-500 hover:bg-gray-50 rounded-xl font-bold transition mt-2"><i class="fa-solid fa-user-gear mr-2 text-blue-500"></i> Profil Saya</a>
+                <a href="#" id="nav-ners-pengaturan" onclick="switchTabNers('view-ners-pengaturan', this)" class="nav-ners block px-4 py-3 text-gray-500 hover:bg-gray-50 rounded-xl font-bold transition mt-2"><i class="fa-solid fa-key mr-2 text-yellow-500"></i> Kunci API (AI)</a>
+                <a href="#" id="nav-ners-help" onclick="switchTabNers('view-ners-help', this)" class="nav-ners block px-4 py-3 text-gray-500 hover:bg-gray-50 rounded-xl font-bold transition mt-2"><i class="fa-solid fa-circle-question mr-2 text-indigo-500"></i> Help</a>
+            </nav>
+            <button onclick="logout()" class="mt-auto w-full text-left px-4 py-3 text-red-500 hover:bg-red-50 rounded-xl font-bold transition"><i class="fa-solid fa-right-from-bracket mr-2"></i> Keluar</button>
+        </aside>
+
+        <main class="flex-1 p-8 bg-gray-50 relative overflow-y-auto max-h-screen flex flex-col">
+                    <!-- Nav bawah mobile untuk ners DIHAPUS AGAR TIDAK DOUBLE -->
+            <div id="view-ners-pantau" class="view-ners block">
+                <h1 class="text-2xl font-bold text-gray-800 mb-6">Pemantauan Pasien Waspada</h1>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 text-gray-500 border-b border-gray-200 text-sm">
+                                <th class="p-4 font-bold">Nama Pasien</th>
+                                <th class="p-4 font-bold">Gula Darah</th>
+                                <th class="p-4 font-bold">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablePantauPasien" class="text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-ners-chat" class="view-ners hidden flex-col flex-1 min-h-0">
+                <div class="mb-4 flex-shrink-0 flex items-center bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="bg-medical-100 text-medical-600 w-12 h-12 rounded-full flex items-center justify-center text-xl mr-4"><i class="fa-solid fa-user-injured"></i></div>
+                    <div class="flex-1">
+                        <select id="selectPasien" onchange="gantiPasien()" class="text-2xl font-bold text-gray-800 bg-transparent focus:outline-none appearance-none cursor-pointer w-full">
+                            <option value="">Memuat data Pasien...</option>
+                        </select>
+                        <p class="text-sm text-medical-600 font-medium">Pasien Aktif</p>
+                    </div>
+                    <!-- TOMBOL KELOLA TUGAS -->
+                    <button onclick="bukaModalTugas()" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-xl font-bold hover:bg-indigo-200 transition shadow-sm ml-4 whitespace-nowrap hidden md:flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-check"></i> Kelola Tugas
+                    </button>
+                </div>
+
+                <div id="nersChatGrid" class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- PANEL KLINIS (SKRINING + DIAGNOSIS/AI) -->
+                    <div id="nersClinicalPanel" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col min-h-0">
+                        <div class="p-4 border-b border-gray-100 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="font-bold text-gray-800">Panel Klinis</div>
+                                <div class="text-xs text-gray-500 mt-1">Skrining, diagnosis sementara, goals, dan asuhan mandiri.</div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button id="btnToggleNersChatFromClinical" type="button" onclick="toggleNersPanelSection('chat')" class="text-xs font-bold text-medical-700 bg-gray-50 border border-gray-200 px-3 py-2 rounded-xl hover:bg-gray-100 transition whitespace-nowrap">Tutup Chat</button>
+                                <button id="btnToggleNersClinicalPanel" type="button" onclick="toggleNersPanelSection('clinical')" class="text-xs font-bold text-medical-700 bg-gray-50 border border-gray-200 px-3 py-2 rounded-xl hover:bg-gray-100 transition whitespace-nowrap">Tutup Panel Klinis</button>
+                            </div>
+                        </div>
+                        <div id="nersClinicalBody" class="p-4 pt-0 overflow-y-auto min-h-0">
+
+                            <div class="mt-4">
+                                <div class="flex items-center justify-between gap-3">
+                                    <div class="font-bold text-gray-800">Analisis Gula Darah</div>
+                                    <button id="btnToggleNersBloodSugar" type="button" onclick="toggleNersPanelSection('bloodsugar')" class="text-xs font-bold text-medical-700 bg-gray-50 border border-gray-200 px-3 py-2 rounded-xl hover:bg-gray-100 transition whitespace-nowrap">Tutup</button>
+                                </div>
+                                <div id="nersBloodSugarBody" class="mt-2 space-y-3">
+                                    <div id="nersBloodSugarCard" class="bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm text-gray-700 flex-shrink-0 hidden"></div>
+                                    <div id="nersBloodSugarAiBox" class="bg-white border border-gray-200 rounded-xl p-3 text-sm text-gray-700 flex-shrink-0 hidden"></div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6">
+                                <div class="flex items-center justify-between gap-3">
+                                    <div class="font-bold text-gray-800">Skrining Kesehatan Gigi &amp; Mulut</div>
+                                    <button id="btnToggleNersDental" type="button" onclick="toggleNersPanelSection('dental')" class="text-xs font-bold text-medical-700 bg-gray-50 border border-gray-200 px-3 py-2 rounded-xl hover:bg-gray-100 transition whitespace-nowrap">Tutup</button>
+                                </div>
+                                <div id="nersDentalBody" class="mt-2 space-y-3">
+                                    <div id="nersDentalScreeningCard" class="bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm text-gray-700 flex-shrink-0 hidden"></div>
+                                    <div id="nersDentalScreeningHistory" class="bg-white border border-gray-200 rounded-xl p-3 text-sm text-gray-700 flex-shrink-0 hidden"></div>
+                                    <div id="nersDentalAiBox" class="bg-white border border-gray-200 rounded-xl p-3 text-sm text-gray-700 flex-shrink-0 hidden"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PANEL CHAT -->
+                    <div id="nersChatPanel" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col min-h-0">
+                        <div class="p-4 border-b border-gray-100 flex items-center justify-between gap-3 flex-shrink-0">
+                            <div>
+                                <div class="font-bold text-gray-800">Panel Chat</div>
+                                <div class="text-xs text-gray-500 mt-1">Chat pasien dan asistensi AI.</div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button id="btnToggleNersClinicalFromChat" type="button" onclick="toggleNersPanelSection('clinical')" class="text-xs font-bold text-medical-700 bg-gray-50 border border-gray-200 px-3 py-2 rounded-xl hover:bg-gray-100 transition whitespace-nowrap">Tutup Panel Klinis</button>
+                                <button id="btnToggleNersChatPanel" type="button" onclick="toggleNersPanelSection('chat')" class="text-xs font-bold text-medical-700 bg-gray-50 border border-gray-200 px-3 py-2 rounded-xl hover:bg-gray-100 transition whitespace-nowrap">Tutup Chat</button>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 text-blue-800 p-3 mx-4 mt-4 rounded-xl text-sm flex items-start gap-2 border border-blue-100 shadow-sm flex-shrink-0 relative" id="panduan-ner-chat-box">
+                            <i class="fa-solid fa-circle-info mt-0.5 text-blue-500"></i>
+                            <p class="leading-relaxed"><strong>Panduan Pintar Ners:</strong> Gunakan tombol <i class="fa-solid fa-video text-blue-500 mx-1"></i> di bawah untuk memanggil pasien secara <i>realtime</i>. Anda juga bisa mengatur tugas harian pasien via tombol <b>Kelola Tugas</b> di atas.</p>
+                            <button onclick="document.getElementById('panduan-ner-chat-box').style.display='none'" class="ml-2 text-gray-400 hover:text-red-500 absolute top-2 right-2"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+
+                        <div id="chatContainerNers" class="flex-1 min-h-0 p-4 overflow-y-auto bg-gray-50 flex flex-col gap-3"></div>
+
+                        <div class="p-4 border-t border-gray-100 bg-white flex items-end gap-3 sticky bottom-0">
+                            <button onclick="bantuJawabAI()" class="bg-purple-100 text-purple-600 w-11 h-11 rounded-xl hover:bg-purple-200 transition flex items-center justify-center shadow-sm border border-purple-200 flex-shrink-0" title="Minta rekomendasi balasan dari AI"><i class="fa-solid fa-wand-magic-sparkles text-lg"></i></button>
+                            <button onclick="mulaiVideoCallNers()" class="bg-blue-100 text-blue-600 w-11 h-11 rounded-xl hover:bg-blue-200 transition flex items-center justify-center shadow-sm border border-blue-200 flex-shrink-0" title="Mulai Video Call"><i class="fa-solid fa-video text-lg"></i></button>
+                            <textarea id="chatInputNers" rows="1" placeholder="Balas pasien..." class="flex-1 p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-medical-500 resize-none min-h-[44px] max-h-40 overflow-y-auto text-base leading-relaxed" style="min-width:0;width:100%"></textarea>
+                            <button onclick="kirimPesanNers()" class="bg-medical-600 text-white px-6 h-11 rounded-xl hover:bg-medical-700 transition font-bold flex-shrink-0">Kirim</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-ners-edukasi" class="view-ners hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">Studio Pembuatan Edukasi</h1>
+                        <p class="text-gray-500 text-sm mt-1">Buat materi asuhan keperawatan mandiri berbasis Rich Text.</p>
+                    </div>
+                    <div>
+                        <button id="btnBuatMateriEdukasi" type="button" onclick="bukaBuatMateriEdukasi()" class="bg-medical-600 text-white px-4 py-2 rounded-xl hover:bg-medical-700 transition font-bold shadow-sm flex items-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Buat Materi
+                        </button>
+                    </div>
+                </div>
+
+                <div id="edukasiEditorHome"></div>
+                <div id="edukasiEditorBlock" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-6 hidden">
+                    <!-- Penanda Mode Edit Tersembunyi -->
+                    <input type="hidden" id="editEdukasiId" value="">
+                    
+                    <div id="modeEditAlert" class="hidden bg-yellow-50 border border-yellow-200 text-yellow-800 p-3 rounded-xl text-sm flex items-center justify-between shadow-sm">
+                        <div class="flex items-center"><i class="fa-solid fa-pen-to-square mr-2 text-yellow-600"></i> Anda sedang dalam <strong>Mode Edit Artikel</strong>.</div>
+                        <button onclick="batalEditEdukasi()" class="text-yellow-700 hover:text-red-600 font-bold underline text-xs">Batalkan Edit</button>
+                    </div>
+
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 flex flex-col sm:flex-row gap-4 items-center justify-between">
+                        <div class="flex-1 w-full">
+                            <label class="block text-gray-700 font-bold mb-2 text-sm"><i class="fa-solid fa-bullseye text-medical-500 mr-1"></i> Target Penerima Edukasi</label>
+                            <select id="selectPasienEdukasi" class="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-medical-500 font-bold text-gray-800 bg-white">
+                                <option value="ALL">🔊 Publikasikan untuk SEMUA Pasien</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto pt-2 md:pt-0">
+                            <!-- Tombol Buat Gambar AI -->
+                            <button onclick="buatGambarAI()" id="btnGenerateGambar" class="w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-4 py-3 rounded-lg md:rounded-xl hover:opacity-90 transition shadow-md font-bold flex items-center justify-center gap-2 whitespace-nowrap text-sm md:text-base">
+                                <i class="fa-solid fa-image"></i> Gambar AI
+                            </button>
+                            <!-- Tombol AI Generate Materi Edukasi -->
+                            <button onclick="buatEdukasiAI()" id="btnGenerateEdukasi" class="w-full sm:w-auto bg-gradient-to-r from-purple-500 to-indigo-600 text-white px-4 py-3 rounded-lg md:rounded-xl hover:opacity-90 transition shadow-md font-bold flex items-center justify-center gap-2 whitespace-nowrap text-sm md:text-base">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> AI Generate
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <input type="text" id="inputJudulEdukasi" placeholder="Masukkan Judul Artikel Edukasi..." class="w-full text-2xl font-bold p-3 border-b-2 border-gray-200 focus:border-medical-500 focus:outline-none transition bg-transparent placeholder-gray-300">
+                    </div>
+
+                    <textarea id="editor"></textarea>
+                    <p class="text-xs text-gray-400 p-2 bg-gray-50 border-t border-gray-200 rounded-b-xl"><i class="fa-solid fa-lightbulb text-yellow-500 mr-1"></i> <b>Tips Cerdas:</b> Tuliskan judul/topik di atas, lalu klik "Racik Edukasi AI" atau "Gambar AI" untuk membuat konten secara otomatis.</p>
+
+                    <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                        <button onclick="batalEditEdukasi()" class="px-6 py-3 rounded-xl text-gray-500 font-bold hover:bg-gray-100 transition">Reset</button>
+                        <button onclick="simpanEdukasiNers()" id="btnSimpanEdukasi" class="bg-medical-600 text-white px-8 py-3 rounded-xl hover:bg-medical-700 transition font-bold shadow-md flex items-center gap-2">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> <span id="textBtnSimpanEdukasi">Terbitkan Edukasi</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- DAFTAR EDUKASI TERBIT (KHUSUS NERS UNTUK EDIT/HAPUS) -->
+                <div class="mt-8">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Materi Edukasi Terpublikasi</h2>
+                    <div id="edukasiListNers" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Dimuat otomatis via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-ners-pengaturan" class="view-ners hidden">
+                <!-- Struktur pengaturan API tetap sama -->
+                <div class="flex justify-between items-center mb-6">
+                    <div><h1 class="text-2xl font-bold text-gray-800">Pengaturan Asisten AI</h1></div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-6">
+                    <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-200 text-yellow-800 text-sm flex items-start gap-3 shadow-sm">
+                        <i class="fa-solid fa-triangle-exclamation mt-1 text-yellow-600"></i>
+                        <p class="leading-relaxed">Jika muncul error <b>"Quota Exceeded / 429"</b>, batas gratis API Key Anda telah habis. Silakan masukkan API Key Google Gemini baru.</p>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-2 text-sm"><i class="fa-solid fa-key text-medical-500 mr-1"></i> Google Gemini API Key</label>
+                        <input type="text" id="inputApiKey" placeholder="Contoh: AIzaSy..." class="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-medical-500 font-mono text-sm bg-gray-50 transition">
+                    </div>
+
+                    <div class="pt-4 border-t border-gray-100 space-y-4">
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2 text-sm"><i class="fa-solid fa-robot text-purple-500 mr-1"></i> Provider AI</label>
+                            <select id="selectAIProvider" class="w-full p-3 border border-gray-300 rounded-xl bg-gray-50 focus:outline-none focus:border-medical-500 transition">
+                                <option value="gemini">Google Gemini (aktif)</option>
+                                <option value="openai" disabled>OpenAI (segera)</option>
+                                <option value="openrouter" disabled>OpenRouter (segera)</option>
+                            </select>
+                            <p class="text-xs text-gray-500 mt-2">Catatan: Saat ini aplikasi memakai Gemini. Opsi OpenAI/OpenRouter disiapkan untuk pengembangan berikutnya.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 font-bold mb-2 text-sm">Model AI (Chat/Tugas)</label>
+                                <select id="selectAIModelLite" class="w-full p-3 border border-gray-300 rounded-xl bg-gray-50 focus:outline-none focus:border-medical-500 transition">
+                                    <option value="gemini-2.5-flash">Gemini 2.5 Flash (hemat)</option>
+                                    <option value="gemini-2.5-pro">Gemini 2.5 Pro (lebih pintar)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-bold mb-2 text-sm">Model AI (Edukasi)</label>
+                                <select id="selectAIModelEdukasi" class="w-full p-3 border border-gray-300 rounded-xl bg-gray-50 focus:outline-none focus:border-medical-500 transition">
+                                    <option value="gemini-2.5-pro">Gemini 2.5 Pro (kualitas)</option>
+                                    <option value="gemini-2.5-flash">Gemini 2.5 Flash (hemat)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-bold mb-2 text-sm">Fallback Edukasi (jika gagal)</label>
+                                <select id="selectAIModelEdukasiFallback" class="w-full p-3 border border-gray-300 rounded-xl bg-gray-50 focus:outline-none focus:border-medical-500 transition">
+                                    <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+                                    <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-bold mb-2 text-sm">Model AI (Gambar)</label>
+                                <select id="selectAIModelImage" class="w-full p-3 border border-gray-300 rounded-xl bg-gray-50 focus:outline-none focus:border-medical-500 transition">
+                                    <option value="imagen-4.0-generate-001">Imagen 4 (default)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <button onclick="simpanAIModelConfig()" class="flex-1 bg-purple-600 text-white px-8 py-3 rounded-xl hover:bg-purple-700 transition font-bold shadow-md">Simpan Pengaturan Model</button>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 pt-4 border-t border-gray-100">
+                        <button onclick="resetApiKey()" class="px-6 py-3 rounded-xl text-gray-500 font-bold hover:bg-gray-100 transition">Gunakan Bawaan</button>
+                        <button onclick="simpanApiKey()" class="flex-1 bg-medical-600 text-white px-8 py-3 rounded-xl hover:bg-medical-700 transition font-bold shadow-md">Simpan Kunci API</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="view-ners-profil" class="view-ners hidden">
+                <!-- Struktur profil Ners -->
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800">Profil Akun Anda</h1>
+                </div>
+                <form onsubmit="simpanProfilSaya(event, 'ners')" class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-5">
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-1 text-sm">Foto Profil</label>
+                        <div class="flex items-center gap-3">
+                            <img id="profilFotoPreview_ners" class="w-14 h-14 rounded-full object-cover border border-gray-200 hidden" alt="Preview Foto" />
+                            <div class="flex-1">
+                                <input id="profilFotoFile_ners" type="file" accept="image/*" onchange="onProfilFotoSelected('ners', this)" class="block w-full text-sm text-gray-700 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-bold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200" />
+                                <input type="hidden" id="profilFotoUrl_ners" />
+                                <div class="text-[11px] text-gray-500 mt-1">Format gambar JPG/PNG, maksimal ~5MB.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label class="block text-gray-700 font-bold mb-1 text-sm">Nama Lengkap</label><input type="text" id="profilNama_ners" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-medical-500 focus:outline-none transition"></div>
+                        <div><label class="block text-gray-700 font-bold mb-1 text-sm">NIK KTP</label><input type="number" id="profilNik_ners" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-medical-500 focus:outline-none transition"></div>
+                        <div><label class="block text-gray-700 font-bold mb-1 text-sm">Email Login</label><input type="text" id="profilEmail_ners" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-medical-500 focus:outline-none transition"></div>
+                        <div><label class="block text-gray-700 font-bold mb-1 text-sm">Jenis Kelamin</label>
+                            <select id="profilGender_ners" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-medical-500 focus:outline-none transition"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select>
+                        </div>
+                        <div><label class="block text-gray-700 font-bold mb-1 text-sm">Nomor STR</label><input type="text" id="profilSTR_ners" placeholder="Contoh: 0123.45.6789" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-medical-500 focus:outline-none transition"></div>
+                        <div><label class="block text-gray-700 font-bold mb-1 text-sm">Nomor SIP</label><input type="text" id="profilSIP_ners" placeholder="Contoh: SIP-XXXX" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-medical-500 focus:outline-none transition"></div>
+                    </div>
+                    <div class="pt-4 border-t border-gray-100 mt-4">
+                        <label class="block text-gray-700 font-bold mb-1 text-sm">Reset Kata Sandi</label><input type="password" id="profilPassword_ners" placeholder="Kosongkan jika tidak diubah" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-medical-500 focus:outline-none transition">
+                    </div>
+                    <button type="submit" id="btnSimpanProfil_ners" class="bg-medical-600 text-white font-bold px-8 py-3 rounded-xl hover:bg-medical-700 transition shadow-md mt-2">Simpan Perubahan</button>
+                </form>
+            </div>
+
+            <div id="view-ners-help" class="view-ners hidden">
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800">Help & Panduan Nakes/Ners</h1>
+                    <p class="text-sm text-gray-500 mt-1">Ringkasan alur kerja pemantauan pasien, AI, edukasi, dan tugas.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-3 mb-4">
+                    <div class="font-bold text-gray-800"><i class="fa-solid fa-route text-indigo-600 mr-2"></i>Alur Kerja Harian (Ringkas)</div>
+                    <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                        <li>Buka <b>Pantau Pasien</b> → pilih pasien yang perlu tindak lanjut.</li>
+                        <li>Buka <b>Chat &amp; Tugas</b> → pilih pasien dari dropdown.</li>
+                        <li>Gunakan <b>Panel Klinis</b> untuk membaca ringkasan gula darah + skrining gigi &amp; mulut.</li>
+                        <li>Jika Anda berwenang, lakukan <b>Edit &amp; Verifikasi</b> ringkasan (Simpan Draft / Verifikasi).</li>
+                        <li>Berikan tindak lanjut melalui chat dan/atau susun <b>Tugas Harian</b>.</li>
+                    </ol>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+                        <div class="font-bold text-gray-800"><i class="fa-solid fa-users text-medical-600 mr-2"></i>Skenario 1 — Pantau Pasien</div>
+                        <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                            <li>Buka menu <b>Pantau Pasien</b>.</li>
+                            <li>Lihat indikator ringkas (mis. gula darah terakhir) untuk prioritas.</li>
+                            <li>Lanjutkan ke menu <b>Chat &amp; Tugas</b> untuk memilih pasien dan melakukan tindak lanjut.</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+                        <div class="font-bold text-gray-800"><i class="fa-regular fa-comments text-medical-600 mr-2"></i>Skenario 2 — Chat &amp; Panel Klinis</div>
+                        <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                            <li>Pilih pasien aktif dari dropdown.</li>
+                            <li>Baca ringkasan di <b>Analisis Gula Darah</b> dan <b>Skrining Gigi &amp; Mulut</b>.</li>
+                            <li>Gunakan tombol <b>Tutup/Lihat</b> untuk collapse panel agar fokus.</li>
+                            <li>Gunakan asistensi AI untuk draft balasan, lalu verifikasi sebelum kirim.</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+                        <div class="font-bold text-gray-800"><i class="fa-solid fa-stethoscope text-indigo-600 mr-2"></i>Skenario 3 — Verifikasi Analisis AI Gula Darah</div>
+                        <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                            <li>Pastikan pasien sudah punya data gula darah + analisis AI.</li>
+                            <li>Di Panel Klinis &gt; <b>Analisis Gula Darah</b>, buka bagian <b>Edit &amp; Verifikasi (Nakes)</b>.</li>
+                            <li>Edit ringkasan dalam editor (tanpa kode/JSON).</li>
+                            <li>Klik <b>Simpan Draft</b> untuk menyimpan sementara, atau <b>Verifikasi (Nakes)</b> untuk menjadikan ringkasan terverifikasi.</li>
+                        </ol>
+                        <div class="text-[11px] text-gray-500">Ringkasan terverifikasi diprioritaskan untuk tampilan pasien/print/export bila tersedia.</div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+                        <div class="font-bold text-gray-800"><i class="fa-solid fa-tooth text-indigo-600 mr-2"></i>Skenario 4 — Verifikasi Analisis AI Skrining Gigi</div>
+                        <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                            <li>Pilih pasien yang punya hasil skrining gigi &amp; mulut.</li>
+                            <li>Buka Panel Klinis &gt; <b>Skrining Gigi &amp; Mulut</b>.</li>
+                            <li>Jika peran Anda mendukung verifikasi, gunakan bagian <b>Edit &amp; Verifikasi (Terapis Gigi)</b> untuk Simpan Draft / Verifikasi.</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+                        <div class="font-bold text-gray-800"><i class="fa-solid fa-clipboard-check text-indigo-600 mr-2"></i>Skenario 5 — Tugas Harian Pasien</div>
+                        <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                            <li>Masuk ke halaman <b>Chat &amp; Tugas</b>.</li>
+                            <li>Klik tombol <b>Kelola Tugas</b>.</li>
+                            <li>Tambahkan tugas manual atau gunakan fitur AI (jika tersedia) untuk meracik rekomendasi.</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+                        <div class="font-bold text-gray-800"><i class="fa-solid fa-book-medical text-purple-600 mr-2"></i>Skenario 6 — Studio Edukasi</div>
+                        <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                            <li>Pilih target: <b>ALL</b> (publik) atau pasien tertentu.</li>
+                            <li>Klik <b>AI Generate</b> untuk membuat draf, lalu rapikan/validasi di editor.</li>
+                            <li>Mode edit artikel: AI melakukan <b>revisi selektif</b> dan mempertahankan link/video yang sudah disematkan.</li>
+                            <li>Untuk video, gunakan tombol <b>Video/Media</b> editor untuk menyematkan link secara manual.</li>
+                            <li>Klik <b>Terbitkan Edukasi</b> / <b>Simpan Perubahan</b>.</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+                        <div class="font-bold text-gray-800"><i class="fa-solid fa-key text-yellow-600 mr-2"></i>Skenario 7 — Kunci API (AI)</div>
+                        <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                            <li>Buka menu <b>Kunci API (AI)</b>.</li>
+                            <li>Masukkan Google Gemini API key agar fitur AI aktif.</li>
+                            <li>Atur model utama + fallback bila diperlukan.</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+                        <div class="font-bold text-gray-800"><i class="fa-solid fa-user-gear text-blue-600 mr-2"></i>Skenario 8 — Profil</div>
+                        <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                            <li>Unggah foto profil agar tampil pada header.</li>
+                            <li>Isi STR/SIP (opsional), dan reset password dari halaman Profil.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-[11px] text-gray-500">Catatan: Rekomendasi AI adalah pendukung; keputusan klinis tetap pada tenaga kesehatan.</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 4. DASHBOARD ADMIN -->
+    <div id="dashboard-admin" class="hidden desktop-container flex flex-col md:flex-row">
+        <aside class="hidden w-full md:w-64 bg-slate-800 text-white border-r border-slate-700 min-h-screen p-5 flex-col shadow-xl z-10">
+            <div class="flex items-center gap-3 mb-8 pb-4 border-b border-slate-600">
+                <div class="bg-white text-slate-800 w-12 h-12 rounded-full flex items-center justify-center text-xl shadow-md"><i class="fa-solid fa-user-shield"></i></div>
+                <div><h2 class="font-bold text-white" id="display-nama-admin">Admin</h2></div>
+            </div>
+            <nav class="space-y-2 flex-1">
+                <a href="#" id="nav-admin-users" onclick="switchTabAdmin('view-admin-users', this)" class="nav-admin block px-4 py-3 bg-slate-700 text-white rounded-xl font-bold transition shadow-inner"><i class="fa-solid fa-users-gear mr-3 w-5"></i> Kelola Pengguna</a>
+                <a href="#" id="nav-admin-add" onclick="switchTabAdmin('view-admin-add', this)" class="nav-admin block px-4 py-3 text-slate-300 hover:bg-slate-700 hover:text-white rounded-xl font-bold transition"><i class="fa-solid fa-user-plus mr-3 w-5"></i> Tambah Pengguna</a>
+                <a href="#" id="nav-admin-profil" onclick="switchTabAdmin('view-admin-profil', this); loadProfilSaya();" class="nav-admin block px-4 py-3 text-slate-300 hover:bg-slate-700 hover:text-white rounded-xl font-bold transition mt-4 border-t border-slate-600 pt-5"><i class="fa-solid fa-user-gear mr-3 w-5"></i> Profil Saya</a>
+                <a href="#" id="nav-admin-help" onclick="switchTabAdmin('view-admin-help', this)" class="nav-admin block px-4 py-3 text-slate-300 hover:bg-slate-700 hover:text-white rounded-xl font-bold transition mt-2"><i class="fa-solid fa-circle-question mr-3 w-5"></i> Help</a>
+            </nav>
+            <button onclick="logout()" class="mt-auto w-full text-left px-4 py-3 text-red-400 hover:bg-slate-700 rounded-xl font-bold transition"><i class="fa-solid fa-right-from-bracket mr-3 w-5"></i> Keluar</button>
+        </aside>
+
+        <main class="flex-1 p-8 bg-gray-50 relative overflow-y-auto max-h-screen">
+            <div id="view-admin-users" class="view-admin block">
+                <div class="flex justify-between items-center mb-6">
+                    <div><h1 class="text-2xl font-bold text-gray-800">Daftar Pengguna Sistem</h1></div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[700px]">
+                            <thead><tr class="bg-slate-50 text-slate-600 border-b border-slate-200 text-sm"><th class="p-4 font-bold">ID</th><th class="p-4 font-bold">NIK</th><th class="p-4 font-bold">Nama Lengkap</th><th class="p-4 font-bold">Gender</th><th class="p-4 font-bold">Peran</th><th class="p-4 font-bold text-center">Aksi</th></tr></thead>
+                            <tbody id="table-body-users" class="text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="view-admin-add" class="view-admin hidden">
+                <div class="mb-6"><h1 class="text-2xl font-bold text-gray-800">Tambah Pengguna Baru</h1></div>
+                <form id="formTambahUser" onsubmit="tambahPengguna(event)" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-100 space-y-5">
+                    <div><label class="block text-gray-700 font-bold mb-2 text-sm">Nama Lengkap</label><input type="text" id="addNama" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl"></div>
+                    <div><label class="block text-gray-700 font-bold mb-2 text-sm">NIK</label><input type="number" id="addNik" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl"></div>
+                    <div><label class="block text-gray-700 font-bold mb-2 text-sm">Email Login</label><input type="text" id="addEmail" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl"></div>
+                    <div><label class="block text-gray-700 font-bold mb-2 text-sm">Kata Sandi</label><input type="password" id="addPassword" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl"></div>
+                    <div class="flex gap-3">
+                        <div class="w-1/2">
+                            <label class="block text-gray-700 font-bold mb-2 text-sm">Peran</label>
+                            <select id="addPeran" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl">
+                                <option value="pasien">Pasien</option>
+                                <option value="ners">Ners</option>
+                                <option value="nakes">Tenaga Kesehatan (Umum)</option>
+                                <option value="dokter">Dokter</option>
+                                <option value="dokter_gigi">Dokter Gigi</option>
+                                <option value="terapis_gigi">Terapis Gigi</option>
+                                <option value="bidan">Bidan</option>
+                                <option value="farmasis">Farmasis / Apoteker</option>
+                                <option value="ahli_gizi">Ahli Gizi</option>
+                                <option value="analis_lab">Analis Laboratorium</option>
+                                <option value="fisioterapis">Fisioterapis</option>
+                                <option value="psikolog">Psikolog</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="w-1/2"><label class="block text-gray-700 font-bold mb-2 text-sm">Gender</label><select id="addGender" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+                    </div>
+                    <button type="submit" id="btnTambahUser" class="w-full bg-slate-800 text-white font-bold text-lg py-4 rounded-xl hover:bg-slate-900 transition shadow-md mt-6">Daftarkan Akun</button>
+                </form>
+            </div>
+
+            <div id="view-admin-profil" class="view-admin hidden">
+                <div class="mb-6"><h1 class="text-2xl font-bold text-gray-800">Profil Administrator</h1></div>
+                <form onsubmit="simpanProfilSaya(event, 'admin')" class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-5">
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-1 text-sm">Foto Profil</label>
+                        <div class="flex items-center gap-3">
+                            <img id="profilFotoPreview_admin" class="w-14 h-14 rounded-full object-cover border border-gray-200 hidden" alt="Preview Foto" />
+                            <div class="flex-1">
+                                <input id="profilFotoFile_admin" type="file" accept="image/*" onchange="onProfilFotoSelected('admin', this)" class="block w-full text-sm text-gray-700 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-bold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200" />
+                                <input type="hidden" id="profilFotoUrl_admin" />
+                                <div class="text-[11px] text-gray-500 mt-1">Format gambar JPG/PNG, maksimal ~5MB.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label class="block text-gray-700 font-bold mb-1 text-sm">Nama Lengkap</label><input type="text" id="profilNama_admin" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl"></div>
+                        <div><label class="block text-gray-700 font-bold mb-1 text-sm">NIK</label><input type="number" id="profilNik_admin" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl"></div>
+                        <div><label class="block text-gray-700 font-bold mb-1 text-sm">Email Login</label><input type="text" id="profilEmail_admin" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl"></div>
+                        <div><label class="block text-gray-700 font-bold mb-1 text-sm">Jenis Kelamin</label><select id="profilGender_admin" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+                    </div>
+                    <div class="pt-4 border-t border-gray-100 mt-4"><label class="block text-gray-700 font-bold mb-1 text-sm">Reset Kata Sandi</label><input type="password" id="profilPassword_admin" placeholder="Kosongkan jika tidak diubah" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl"></div>
+                    <button type="submit" id="btnSimpanProfil_admin" class="bg-slate-800 text-white font-bold px-8 py-3 rounded-xl hover:bg-slate-900 transition mt-2">Simpan Perubahan</button>
+                </form>
+            </div>
+
+            <div id="view-admin-help" class="view-admin hidden">
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800">Help & Panduan Admin</h1>
+                    <p class="text-sm text-gray-500 mt-1">Panduan singkat pengelolaan akun dan konfigurasi dasar.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+                        <div class="font-bold text-gray-800"><i class="fa-solid fa-users-gear text-slate-700 mr-2"></i>Skenario 1 — Kelola Pengguna</div>
+                        <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                            <li>Buka menu <b>Kelola Pengguna</b>.</li>
+                            <li>Cari pengguna pada tabel (ID/NIK/Nama).</li>
+                            <li>Klik tombol edit untuk memperbarui identitas/peran pengguna sesuai kebutuhan layanan.</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+                        <div class="font-bold text-gray-800"><i class="fa-solid fa-user-plus text-slate-700 mr-2"></i>Skenario 2 — Tambah Pengguna</div>
+                        <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                            <li>Buka menu <b>Tambah Pengguna</b>.</li>
+                            <li>Isi data (nama, email login, kata sandi, peran, gender). NIK opsional sesuai kebijakan.</li>
+                            <li>Klik <b>Daftarkan Akun</b>.</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+                        <div class="font-bold text-gray-800"><i class="fa-solid fa-user-gear text-slate-700 mr-2"></i>Skenario 3 — Profil Admin</div>
+                        <ol class="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                            <li>Buka menu <b>Profil Saya</b>.</li>
+                            <li>Unggah foto profil (opsional) dan perbarui identitas.</li>
+                            <li>Untuk reset password: isi kolom reset password lalu klik <b>Simpan Perubahan</b>.</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+                        <div class="font-bold text-gray-800"><i class="fa-solid fa-circle-info text-indigo-600 mr-2"></i>Catatan Operasional</div>
+                        <ul class="list-disc ml-5 text-sm text-gray-700 space-y-1">
+                            <li>Fitur AI membutuhkan API key yang diatur oleh Nakes/Ners pada menu Kunci API.</li>
+                            <li>Pastikan akses data dan perubahan peran sesuai SOP instansi.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toastContainer" class="fixed top-5 left-1/2 transform -translate-x-1/2 z-[9999] flex flex-col gap-2 w-[90%] max-w-[400px]"></div>
+
+    <!-- Application Logic -->
+    <script>
+        function openDrawerMenu() {
+            const drawer = document.getElementById('drawerMenu');
+            if (drawer) drawer.classList.remove('hidden');
+            try {
+                const role = localStorage.getItem('inkola_userRole');
+                if (typeof setAppRoleUI === 'function' && role) setAppRoleUI(role);
+            } catch (e) {}
+        }
+        function closeDrawerMenu() {
+            const drawer = document.getElementById('drawerMenu');
+            if (drawer) drawer.classList.add('hidden');
+        }
+    </script>
+    <script src="main.js?v=20260302_8"></script>
+</body>
+</html>

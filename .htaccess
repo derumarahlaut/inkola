@@ -1,0 +1,36 @@
+
+<Files "config.secret.php">
+	Require all denied
+	<IfModule !mod_authz_core.c>
+		Order allow,deny
+		Deny from all
+	</IfModule>
+</Files>
+
+<Files "api - copy.php">
+	Require all denied
+	<IfModule !mod_authz_core.c>
+		Order allow,deny
+		Deny from all
+	</IfModule>
+</Files>
+
+<FilesMatch "\\.(py|service|onnx|toml|cfg|ini|log|md|rst)$">
+	Require all denied
+	<IfModule !mod_authz_core.c>
+		Order allow,deny
+		Deny from all
+	</IfModule>
+</FilesMatch>
+
+<FilesMatch " - copy\\.(php|js|html)$">
+	Require all denied
+	<IfModule !mod_authz_core.c>
+		Order allow,deny
+		Deny from all
+	</IfModule>
+</FilesMatch>
+
+Options -Indexes
+
+ 

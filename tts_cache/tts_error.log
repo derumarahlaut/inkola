@@ -1,0 +1,68 @@
+[EXCEPTION] No audio was received. Please verify that your parameters are correct.
+Traceback (most recent call last):
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 55, in generate_audio
+    loop.run_until_complete(generate_dialog(text, cache_path, voice))
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 27, in generate_dialog
+    await communicate.save(save_path)
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 590, in save
+    async for message in self.stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 566, in stream
+    async for message in self.__stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 541, in __stream
+    raise NoAudioReceived(
+edge_tts.exceptions.NoAudioReceived: No audio was received. Please verify that your parameters are correct.
+
+[EXCEPTION] No audio was received. Please verify that your parameters are correct.
+Traceback (most recent call last):
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 55, in generate_audio
+    loop.run_until_complete(generate_dialog(text, cache_path, voice))
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 27, in generate_dialog
+    await communicate.save(save_path)
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 590, in save
+    async for message in self.stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 566, in stream
+    async for message in self.__stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 541, in __stream
+    raise NoAudioReceived(
+edge_tts.exceptions.NoAudioReceived: No audio was received. Please verify that your parameters are correct.
+
+[EXCEPTION] No audio was received. Please verify that your parameters are correct.
+Traceback (most recent call last):
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 55, in generate_audio
+    loop.run_until_complete(generate_dialog(text, cache_path, voice))
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 27, in generate_dialog
+    await communicate.save(save_path)
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 590, in save
+    async for message in self.stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 566, in stream
+    async for message in self.__stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 541, in __stream
+    raise NoAudioReceived(
+edge_tts.exceptions.NoAudioReceived: No audio was received. Please verify that your parameters are correct.
+
+[EXCEPTION] No audio was received. Please verify that your parameters are correct.
+Traceback (most recent call last):
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 55, in generate_audio
+    loop.run_until_complete(generate_dialog(text, cache_path, voice))
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 27, in generate_dialog
+    await communicate.save(save_path)
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 590, in save
+    async for message in self.stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 566, in stream
+    async for message in self.__stream():
+  File "/usr/local/lib/python3.12/dist-packages/edge_tts/communicate.py", line 541, in __stream
+    raise NoAudioReceived(
+edge_tts.exceptions.NoAudioReceived: No audio was received. Please verify that your parameters are correct.
+

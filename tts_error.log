@@ -1,0 +1,9 @@
+[EXCEPTION] There is no current event loop in thread 'Thread-2 (process_request_thread)'.
+Traceback (most recent call last):
+  File "/www/wwwroot/inkola.polkesban.online/text2audio.py", line 46, in generate_audio
+    loop = asyncio.new_event_loop()
+                                    
+  File "/usr/lib/python3.12/asyncio/events.py", line 702, in get_event_loop
+    raise RuntimeError('There is no current event loop in thread %r.'
+RuntimeError: There is no current event loop in thread 'Thread-2 (process_request_thread)'.
+
